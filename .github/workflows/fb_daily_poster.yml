@@ -1,0 +1,57 @@
+name: DDWFLY Tools — Facebook Page Auto-Publisher
+
+on:
+  schedule:
+    # 11:30 WIB (04:30 UTC) dan 19:00 WIB (12:00 UTC) setiap hari
+    - cron: "30 4 * * *"
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simulasi saja (true = tidak posting ke Facebook)"
+        required: false
+        default: "false"
+      slug:
+        description: "Slug tool tertentu (kosongkan untuk rotasi otomatis)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  publish-fb-page:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Publish next DDWFLY Tool showcase
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ -n "${{ github.event.inputs.slug }}" ]; then
+            ARGS="$ARGS --slug ${{ github.event.inputs.slug }}"
+          fi
+          python scripts/fb_page_autoposter.py $ARGS
+
+      - name: Commit updated history.json
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "flysavelink"
+          git config user.email "lihlasrj4@gmail.com"
+          git add history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(fb): record published tool showcase"
+            git push
+          fi
