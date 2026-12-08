@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+remotion-reels/node_modules/
+remotion-reels/out/
+remotion-reels/public/audio/vo-dynamic.mp3

@@ -1,0 +1,23 @@
+{
+  "name": "ddwfly-remotion-reels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion 9:16 Facebook Reels Studio for DDWFLY Tools",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:pdf": "remotion render src/index.ts Reel-PdfTools out/pdf-tools-reel.mp4",
+    "render:yt": "remotion render src/index.ts Reel-YouTubeSRT out/youtube-subtitle-reel.mp4",
+    "render:slab": "remotion render src/index.ts Reel-StructCalc out/kalkulator-plat-lantai-reel.mp4",
+    "render:kpr": "remotion render src/index.ts Reel-KPR out/kalkulator-kpr-reel.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.280",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.280"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  }
+}
