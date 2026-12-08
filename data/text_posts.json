@@ -1,114 +1,114 @@
 [
   {
-    "slug": "fb-tip-link-komentar",
-    "type": "TIPS FB",
-    "topic": "Jangkauan Organik",
-    "message": "Tips Facebook Pro & Page:\n\nJangan pernah taruh link website langsung di badan caption postingan. Algoritma Facebook tidak suka pengguna dibawa keluar dari aplikasi, jadi jangkauannya sering turun drastis.\n\nSolusinya: tulis caption bersih tanpa link, lalu taruh linknya di komentar pertama!\n\nSudah coba cara ini?",
+    "slug": "tip-privasi-ktp",
+    "type": "TIPS PRAKTIS",
+    "topic": "Keamanan Dokumen",
+    "message": "Tips penting sebelum kirim foto KTP atau KK lewat HP:\n\nHindari upload dokumen pribadi ke situs kompres atau PDF sembarangan yang menyimpan file di server luar negeri.\n\nLebih aman pakai alat yang memproses file 100% lokal di browser HP Anda, jadi berkas pribadi tidak pernah keluar dari perangkat.\n\nSemoga bermanfaat buat yang lagi urus berkas!",
+    "first_comment": "Semua alat PDF & kompres foto di DDWFLY Tools diproses 100% lokal di browser HP: https://tools.ddwfly.com/pdf-tools.html"
+  },
+  {
+    "slug": "fb-catatan-link",
+    "type": "BELAJAR BARENG FB",
+    "topic": "Catatan Pemula FB",
+    "message": "Catatan belajar bangun Page dari 0:\n\nBaru sadar ternyata kalau taruh link website langsung di badan caption Facebook, jangkauannya sering turun karena algoritma kurang suka penonton langsung keluar aplikasi.\n\nJadi lebih aman caption dibiarkan bersih, lalu link ditaruh di komentar pertama. Teman-teman sesama pemula biasanya pakai cara ini juga?",
     "first_comment": ""
   },
   {
-    "slug": "fb-tip-60-menit",
-    "type": "TIPS FB",
-    "topic": "Algoritma Interaksi",
-    "message": "Rahasia 60 menit pertama setelah upload di Facebook:\n\nBegitu ada komentar masuk — sekecil apa pun — usahakan balas dalam 1 jam pertama dengan pertanyaan balik singkat.\n\nInteraksi 2 arah di awal adalah sinyal terkuat bagi Meta untuk mendorong postingan Anda ke beranda pengguna baru (non-followers).",
+    "slug": "tip-kpr-floating",
+    "type": "TIPS PRAKTIS",
+    "topic": "KPR & Keuangan",
+    "message": "Hal yang sering bikin kaget saat ambil KPR rumah:\n\nBanyak orang cuma menghitung cicilan promo bunga fixed 1–3 tahun pertama, lalu kaget saat tahun ke-4 masuk bunga floating (bisa naik 11%–13%).\n\nSebelum akad, selalu simulasikan cicilan terburuk saat bunga floating biar keuangan rumah tangga tetap lega.",
+    "first_comment": "Yang mau cek simulasi bunga fixed + floating gratis tanpa daftar: https://tools.ddwfly.com/kalkulator-kpr.html"
+  },
+  {
+    "slug": "fb-catatan-3detik",
+    "type": "BELAJAR BARENG FB",
+    "topic": "Catatan Reels",
+    "message": "Lagi belajar bikin Reels Facebook dari nol, ternyata kuncinya ada di 3 detik pertama!\n\nKalau pembukaannya terlalu lama atau muter-muter, orang langsung scroll sebelum sempat lihat isinya. Begitu langsung masuk ke inti manfaat di detik awal, penonton jauh lebih betah nonton sampai habis.\n\nAda tips lain dari teman-teman yang sudah duluan bikin Reels?",
     "first_comment": ""
   },
   {
-    "slug": "fb-tip-save-share",
-    "type": "TIPS FB",
-    "topic": "Rekomendasi Reels",
-    "message": "Di algoritma Facebook sekarang, 1 tombol SIMPAN (Save) atau BAGIKAN (Share) nilainya jauh lebih tinggi daripada 10 tombol Like.\n\nJadi kalau bikin konten tips atau Reels, tutup dengan ajakan ringan seperti: 'Simpan dulu biar gak lupa pas butuh!' — bukan cuma minta like.\n\nSetuju?",
+    "slug": "tip-cpns-berkas",
+    "type": "TIPS PRAKTIS",
+    "topic": "CPNS & Lamaran",
+    "message": "Yang paling sering bikin ribet pas daftar kerja atau CPNS di HP biasanya 3 hal ini:\n\n1. Pas foto ditolak karena ukuran file di atas 500 KB\n2. KTP depan-belakang harus digabung jadi 1 lembar PDF\n3. Surat pernyataan harus ditandatangani lalu dikirim PDF\n\nPadahal ketiganya sekarang bisa beres langsung di browser HP tanpa perlu ke tempat fotocopy.",
+    "first_comment": "Link alat gratis tanpa install aplikasi (gabung KTP, TTD PDF, & kompres <=500KB): https://tools.ddwfly.com/pdf-tools.html"
+  },
+  {
+    "slug": "fb-catatan-mute",
+    "type": "BELAJAR BARENG FB",
+    "topic": "Catatan Konten",
+    "message": "Kebiasaan kecil yang baru saya perhatikan saat scroll Facebook:\n\nTernyata banyak dari kita nonton video Reels di tempat umum atau malam hari dalam posisi suara pelan/mute. Jadi kasih teks judul besar atau subtitle di video itu ngebantu banget biar penonton tetap paham.\n\nKalau Anda biasanya tim nonton pakai suara atau mute?",
     "first_comment": ""
   },
   {
-    "slug": "fb-tip-3-detik-reels",
-    "type": "TIPS REELS",
-    "topic": "Retensi Penonton",
-    "message": "Kenapa banyak Reels Facebook view-nya mentok di 200–500 saja?\n\nBiasanya karena 3 detik pertama terlalu lambat (cuma salam panjang atau intro kosong). Penonton scroll sangat cepat!\n\nMulai langsung dengan masalah atau manfaat utamanya di detik ke-1, supaya retensi tembus di atas 50%.",
+    "slug": "tip-umkm-margin",
+    "type": "TIPS PRAKTIS",
+    "topic": "UMKM & Jualan",
+    "message": "Pernah ngerasa jualan online ramai tiap hari, tapi pas akhir bulan uang keuntungannya tipis banget?\n\nSering kali penyebabnya sederhana: biaya admin marketplace, potongan promo, dan ongkir gratis lupa dimasukkan ke rumus harga jual.\n\nYuk biasakan hitung margin bersih per produk dulu sebelum pasang diskon!",
+    "first_comment": "Cek harga jual ideal & profit bersih UMKM gratis di browser: https://tools.ddwfly.com/kalkulator-margin.html"
+  },
+  {
+    "slug": "fb-catatan-format",
+    "type": "BELAJAR BARENG FB",
+    "topic": "Catatan Page Baru",
+    "message": "Sharing catatan membangun halaman baru dari nol:\n\nTernyata daripada cuma upload 1 jenis postingan terus-terusan, halaman terasa lebih hidup kalau diselang-seling: kadang Reels pendek, kadang poster tips 4:5, kadang status teks santai buat ngobrol.\n\nSemangat buat teman-teman lain yang juga lagi merintis dari awal!",
     "first_comment": ""
   },
   {
-    "slug": "fb-tip-subtitle-mute",
-    "type": "TIPS REELS",
-    "topic": "Subtitle & Audio",
-    "message": "Tahukah Anda? Sebagian besar pengguna Facebook menonton Reels di tempat umum atau malam hari dalam posisi suara pelan/mute.\n\nMenambahkan teks judul jelas & subtitle berjalan di video membuat penonton tetap berhenti menonton meski tanpa suara.\n\nAnda biasanya tim nonton pakai suara atau mute?",
-    "first_comment": "Buat kreator yang butuh bikin subtitle .SRT CapCut cepat dari suara atau YouTube gratis: https://tools.ddwfly.com/youtube-subtitle.html"
+    "slug": "tip-memori-hp",
+    "type": "TIPS PRAKTIS",
+    "topic": "Tips HP",
+    "message": "Setuju gak, memori HP sering cepat penuh bukan cuma karena foto, tapi karena banyak install aplikasi yang cuma dipakai sebulan sekali (aplikasi PDF, kompres foto, resize gambar)?\n\nSekarang tugas-tugas ringan kayak gitu cukup dikerjakan lewat browser saja — memori HP tetap lega, kerjaan tetap beres!",
+    "first_comment": "17+ alat gratis langsung dari browser tanpa install aplikasi: https://tools.ddwfly.com"
   },
   {
-    "slug": "fb-tip-invite-likers",
-    "type": "TIPS FB",
-    "topic": "Tambah Followers",
-    "message": "Cara gratis paling cepat menambah 100–500 followers pertama di Facebook Page:\n\nBuka postingan atau Reels yang ramai like → klik daftar orang yang memberi reaksi → ketuk tombol 'Undang' (Invite) di sebelah nama mereka.\n\nCara ini 100% resmi dari Facebook dan sering dilupakan pemula!",
+    "slug": "fb-catatan-safezone",
+    "type": "BELAJAR BARENG FB",
+    "topic": "Catatan Desain Reels",
+    "message": "Pelajaran penting pas baru mulai desain video Reels sendiri:\n\nJangan taruh teks terlalu ke bawah atau terlalu mepet kanan, soalnya nanti ketutupan tulisan caption dan tombol Like/Share Facebook!\n\nLumayan banget catatannya biar gak bolak-balik edit ulang. Semoga ngebantu buat yang juga baru belajar bikin Reels!",
     "first_comment": ""
   },
   {
-    "slug": "fb-tip-cek-rekomendasi",
-    "type": "TIPS FB",
-    "topic": "Kesehatan Page",
-    "message": "Wajib cek seminggu sekali buat pemilik FB Pro & Halaman:\n\nMasuk ke Dasbor Profesional → Rekomendasi Halaman (Page Recommendation).\n\nPastikan statusnya hijau 'Dapat Direkomendasikan' tanpa pelanggaran. Jika statusnya terganggu, sebagus apa pun konten Anda akan sulit masuk beranda orang baru.",
+    "slug": "tip-pph21-slip",
+    "type": "TIPS PRAKTIS",
+    "topic": "Karyawan & Gaji",
+    "message": "Pas terima slip gaji tiap bulan, biasanya langsung lihat angka bersihnya saja atau ikut cek rincian potongan PPh 21 TER dan BPJS?\n\nSesekali penting lho hitung ulang sendiri biar kita paham berapa sebenarnya potongan pajak sesuai status PTKP masing-masing.",
+    "first_comment": "Cek simulasi PPh 21 TER & gaji bersih (100% rahasia di browser HP): https://tools.ddwfly.com/kalkulator-pph-21.html"
+  },
+  {
+    "slug": "fb-catatan-watermark",
+    "type": "BELAJAR BARENG FB",
+    "topic": "Catatan Kualitas Video",
+    "message": "Catatan buat sesama pemula yang suka upload video ke Reels:\n\nUsahakan video yang di-upload bersih tanpa watermark aplikasi sebelah di akhir video. Selain kelihatan lebih rapi dan profesional di mata penonton, kabarnya Meta juga lebih suka video original tanpa logo platform lain.",
     "first_comment": ""
   },
   {
-    "slug": "fb-tip-4-format",
-    "type": "TIPS FB",
-    "topic": "Strategi Konten",
-    "message": "Jangan cuma upload 1 jenis konten saja di Facebook!\n\nKombinasi paling sehat untuk Page berkembang:\n1. Reels (9:16) → menarik penonton baru\n2. Foto/Poster (4:5) → gampang disimpan & dibagikan\n3. Status Teks Pendek → memancing komentar\n4. Story → menjaga pengikut lama tetap hangat\n\nFormat mana yang paling ramai di akun Anda?",
+    "slug": "tip-nabung-majemuk",
+    "type": "TIPS PRAKTIS",
+    "topic": "Finansial Sehat",
+    "message": "Hal kecil yang bikin semangat nabung rutin:\n\nSisihkan Rp 500 ribu/bulan di instrumen bunga majemuk 8%/tahun selama 10 tahun bukan cuma terkumpul Rp 60 juta — tapi bisa tumbuh sampai sekitar Rp 91 juta lebih.\n\nYang paling penting bukan nominal besar di awal, tapi konsisten mulai pelan-pelan.",
+    "first_comment": "Simulasikan target tabungan & bunga majemuk gratis di sini: https://tools.ddwfly.com/kalkulator-investasi.html"
+  },
+  {
+    "slug": "fb-catatan-konsisten",
+    "type": "BELAJAR BARENG FB",
+    "topic": "Catatan Semangat",
+    "message": "Bagian paling berat saat merintis Page dari 0 pengikut memang bukan bikin kontennya — tapi tetap konsisten upload saat view masih sepi.\n\nPelan-pelan saja, fokus bikin konten yang benar-benar bermanfaat buat orang lain. Siapa di sini yang juga lagi merintis dari nol? Yuk saling semangat di komentar!",
     "first_comment": ""
   },
   {
-    "slug": "fb-tip-ukuran-4x5",
-    "type": "TIPS FB",
-    "topic": "Desain Feed",
-    "message": "Tips kecil tapi berdampak besar untuk postingan gambar di Facebook:\n\nPakai rasio potret 4:5 (1080×1350 px), bukan persegi 1:1 atau melebar 16:9.\n\nKenapa? Rasio 4:5 mengambil ruang layar HP lebih tinggi saat orang scroll, sehingga mata penonton berhenti lebih lama!",
-    "first_comment": ""
+    "slug": "tip-kur-umkm",
+    "type": "TIPS PRAKTIS",
+    "topic": "Modal Usaha",
+    "message": "Tips aman sebelum pelaku UMKM mengajukan modal KUR ke bank:\n\nUsahakan cicilan bulanan maksimal 30% dari laba bersih usaha (bukan dari omzet kotor). Jadi walaupun penjualan lagi agak sepi, arus kas harian tetap aman dan tidur tetap nyenyak.\n\nSemoga usaha teman-teman makin lancar!",
+    "first_comment": "Hitung simulasi angsuran KUR tenor 12–60 bulan gratis: https://tools.ddwfly.com/kalkulator-kur.html"
   },
   {
-    "slug": "fb-tip-pin-post",
-    "type": "TIPS FB",
-    "topic": "Optimasi Profil",
-    "message": "Saat Reels Anda mulai viral, banyak orang akan klik nama Page Anda untuk kepo.\n\nSematkan (Pin) 1 postingan terbaik di paling atas profil yang langsung menjelaskan siapa Anda dan manfaat apa yang didapat jika mereka klik 'Ikuti'.\n\nKesan 3 detik pertama menentukan mereka jadi follower atau pergi!",
-    "first_comment": ""
-  },
-  {
-    "slug": "fb-tip-jangan-spam-grup",
-    "type": "TIPS FB",
-    "topic": "Keamanan Akun",
-    "message": "Hati-hati buat akun Facebook baru: jangan bagikan postingan ke 10 grup sekaligus dalam waktu singkat!\n\nSistem keamanan Meta langsung menandainya sebagai perilaku spam dan bisa membatasi jangkauan akun.\n\nCukup share ke 1–2 grup yang benar-benar relevan dengan kalimat pengantar yang natural.",
-    "first_comment": ""
-  },
-  {
-    "slug": "fb-tip-musik-original",
-    "type": "TIPS REELS",
-    "topic": "Hak Cipta Audio",
-    "message": "Sering kena klaim hak cipta atau video dibisukan di Facebook Reels?\n\nPastikan selalu pakai audio dari Meta Sound Collection atau musik latar original bebas hak cipta.\n\nSatu kali kena pelanggaran hak cipta bisa menghambat monetisasi dan rekomendasi halaman!",
-    "first_comment": ""
-  },
-  {
-    "slug": "fb-tip-jam-tayang",
-    "type": "TIPS FB",
-    "topic": "Jadwal Upload",
-    "message": "Kapan jam paling ramai pengguna Facebook di Indonesia?\n\nTiga jam emas yang paling sering stabil:\n• Pagi santai: 07:00 – 08:30 WIB\n• Istirahat siang: 11:30 – 13:30 WIB\n• Santai malam: 19:00 – 21:00 WIB\n\nTapi yang jauh lebih penting dari jam sakti adalah KONSISTENSI tayang di jam yang sama.",
-    "first_comment": ""
-  },
-  {
-    "slug": "fb-tip-watermark-tiktok",
-    "type": "TIPS REELS",
-    "topic": "Kualitas Video",
-    "message": "Tips penting buat kreator Reels Facebook:\n\nHindari re-upload video yang masih ada watermark aplikasi sebelah (seperti logo TikTok atau CapCut di akhir video).\n\nMeta secara resmi menurunkan prioritas rekomendasi untuk video ber-watermark platform lain. Selalu render bersih tanpa watermark!",
-    "first_comment": ""
-  },
-  {
-    "slug": "fb-tip-balas-komentar-aman",
-    "type": "TIPS FB",
-    "topic": "Etika Komentar",
-    "message": "Tips aman membalas komentar di Page baru:\n\nJangan balas semua komentar dengan teks copy-paste yang sama persis, apalagi menempel link yang sama berulang-ulang di setiap balasan.\n\nBalas singkat sesuai pertanyaan mereka — kalau sudah ada link di komentar pertama, cukup arahkan mereka baca komentar paling atas!",
-    "first_comment": ""
-  },
-  {
-    "slug": "fb-tip-safe-zone-reels",
-    "type": "TIPS REELS",
-    "topic": "Desain Video",
-    "message": "Kesalahan paling sering saat bikin teks di Facebook Reels:\n\nMenaruh teks terlalu ke bawah atau terlalu mepet kanan, akhirnya ketutupan caption dan tombol Like/Share Facebook!\n\nSelalu sisakan area aman (safe zone) di bagian bawah dan kanan layar agar teks tetap terbaca jelas di semua tipe HP.",
+    "slug": "fb-request-alat",
+    "type": "DISKUSI TERBUKA",
+    "topic": "Saran Fitur",
+    "message": "Halo teman-teman! Di halaman ini kami pelan-pelan berbagi alat online gratis yang bisa langsung dipakai di browser HP tanpa aplikasi.\n\nKalau minggu ini kami buat 1 alat gratis baru, Anda paling butuh kalkulator atau alat apa? Tulis saja di komentar ya, masukan dari Anda sangat berarti buat kami!",
     "first_comment": ""
   }
 ]
