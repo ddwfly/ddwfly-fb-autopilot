@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDWFLY Tools — Kontrol Postingan & Ops Agent</title>
+  <style>
+    :root {
+      --bg: #060b16;
+      --surface: #0d1526;
+      --surface-2: #121d33;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(56,189,248,0.12), transparent 40%),
+                  radial-gradient(circle at 85% 10%, rgba(245,158,11,0.1), transparent 38%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 56px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      background: rgba(13, 21, 38, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand h1 { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.01em; }
+    .brand h1 .c1 { color: #7dd3fc; }
+    .brand h1 .c2 { color: var(--gold); }
+    .brand p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px; border-radius: 11px;
+      font-size: 0.82rem; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); border-color: rgba(125,211,252,0.45); }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #f59e0b); color: #090d16; border: none; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+    }
+    .pill-ok { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+    .pill-warn { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .pill-err { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    .pill-info { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+    .kpi-val { font-size: 1.75rem; font-weight: 900; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+    .bar { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.16); overflow: hidden; margin-top: 10px; }
+    .bar > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
+    .sec-title {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 1rem; font-weight: 800; margin-bottom: 14px;
+    }
+    .agent-box { border-color: rgba(56,189,248,0.35); background: linear-gradient(180deg, rgba(13,21,38,0.96), rgba(10,17,32,0.96)); margin-bottom: 20px; }
+    .alert-list { display: grid; gap: 10px; margin-bottom: 14px; }
+    .alert-item {
+      padding: 11px 14px; border-radius: 12px; font-size: 0.85rem;
+      border: 1px solid var(--border); background: rgba(18, 29, 51, 0.7);
+    }
+    .alert-item.success { border-color: rgba(16,185,129,0.4); }
+    .alert-item.warning { border-color: rgba(245,158,11,0.45); }
+    .alert-item.danger { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.08); }
+    .rec-list { list-style: none; display: grid; gap: 8px; }
+    .rec-list li {
+      font-size: 0.85rem; color: #cbd5e1; padding: 9px 12px;
+      background: rgba(56,189,248,0.06); border-left: 3px solid var(--cyan); border-radius: 8px;
+    }
+    .next-card { display: flex; gap: 14px; align-items: flex-start; }
+    .next-thumb {
+      width: 84px; height: 105px; border-radius: 12px; object-fit: cover;
+      border: 1px solid var(--border); background: #091020; flex-shrink: 0;
+    }
+    .next-badge-box {
+      width: 84px; height: 105px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.78rem; text-align: center; padding: 6px;
+      border: 1px solid rgba(125,211,252,0.45);
+    }
+    .meta-line { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    input[type="search"], select {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 10px; font-size: 0.84rem; outline: none;
+    }
+    input[type="search"]:focus, select:focus { border-color: var(--cyan); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 11px 10px; text-align: left; border-bottom: 1px solid rgba(148,163,184,0.1); }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(56,189,248,0.04); }
+    .link { color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    .link:hover { text-decoration: underline; }
+    .empty { color: var(--muted); font-size: 0.85rem; padding: 14px 0; }
+    footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg width="46" height="46" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="92" height="92" rx="22" fill="#0d1526" stroke="#38bdf8" stroke-width="3.5" />
+          <circle cx="43" cy="56" r="18" fill="#6366f1" />
+          <circle cx="43" cy="56" r="8.5" fill="#0d1526" />
+          <polygon points="27,44 55,30 84,20 68,40 44,48" fill="#f59e0b" />
+          <polygon points="41,55 66,46 82,38 67,56 48,61" fill="#fbbf24" />
+        </svg>
+        <div>
+          <h1><span class="c1">DDW</span><span class="c2">FLY</span> TOOLS · Kontrol Postingan</h1>
+          <p id="lastSync">Memuat snapshot Ops Agent...</p>
+        </div>
+      </div>
+      <div class="actions">
+        <span id="agentBadge" class="pill pill-info">⏳ Memuat...</span>
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://github.com/ddwfly/ddwfly-fb-autopilot/actions/workflows/fb_daily_poster.yml">⚡ Jalankan Feed/Story</a>
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="https://github.com/ddwfly/ddwfly-fb-autopilot/actions/workflows/fb_reels_autoposter.yml">🎬 Jalankan Reels</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://github.com/ddwfly/ddwfly-fb-autopilot/actions/workflows/ddwfly_ops_agent.yml">🤖 Jalankan Agent</a>
+        <a class="btn" id="fbPageBtn" target="_blank" rel="noopener" href="https://www.facebook.com/1399672843240169">📘 Buka Page FB</a>
+      </div>
+    </header>
+
+    <!-- KPI Row -->
+    <section class="grid-4">
+      <div class="card">
+        <div class="kpi-label">Siklus Feed + Story</div>
+        <div class="kpi-val" id="kpiFeed">-</div>
+        <div class="kpi-sub" id="kpiFeedSub">Jadwal: 19:00 WIB harian</div>
+        <div class="bar"><div id="barFeed" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Siklus Facebook Reels</div>
+        <div class="kpi-val" id="kpiReels">-</div>
+        <div class="kpi-sub" id="kpiReelsSub">Jadwal: 11:30 WIB / 2 hari</div>
+        <div class="bar"><div id="barReels" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Followers Page FB</div>
+        <div class="kpi-val" id="kpiFollowers">-</div>
+        <div class="kpi-sub" id="kpiTokenSub">Status token: -</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Total Tayang Tercatat</div>
+        <div class="kpi-val" id="kpiTotal">-</div>
+        <div class="kpi-sub" id="kpiLastIntro">Intro Reels terakhir: -</div>
+      </div>
+    </section>
+
+    <!-- Ops Agent Command Panel -->
+    <section class="card agent-box">
+      <div class="sec-title">
+        <span>🤖 DDWFLY Editorial & Ops Agent</span>
+        <span id="antiClashBadge" class="pill pill-ok">Anti-Bentrok Aktif</span>
+      </div>
+      <div id="agentAlerts" class="alert-list"></div>
+      <div style="font-size:0.78rem; color:var(--muted); font-weight:700; text-transform:uppercase; margin-bottom:8px;">
+        Rekomendasi & Aksi Agen Hari Ini
+      </div>
+      <ul id="agentRecs" class="rec-list"></ul>
+    </section>
+
+    <!-- Next Up Queue -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="sec-title">
+          <span>🖼️ Antrean Berikutnya: Feed 4:5 + Story 9:16</span>
+          <span class="pill pill-info">19:00 WIB</span>
+        </div>
+        <div id="nextFeedBox" class="next-card"></div>
+      </div>
+      <div class="card">
+        <div class="sec-title">
+          <span>🎬 Antrean Berikutnya: Facebook Reels (Remotion)</span>
+          <span class="pill pill-warn">11:30 WIB · /2 hari</span>
+        </div>
+        <div id="nextReelsBox" class="next-card"></div>
+      </div>
+    </section>
+
+    <!-- Recent Timeline & FB Engagement -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="sec-title">
+          <span>📜 Riwayat Postingan Autopilot</span>
+          <select id="filterChannel">
+            <option value="all">Semua Format</option>
+            <option value="feed_story">Feed & Story</option>
+            <option value="reels">Reels 9:16</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu (WIB)</th>
+                <th>Format</th>
+                <th>Episode</th>
+                <th>Intro</th>
+                <th>Komentar</th>
+              </tr>
+            </thead>
+            <tbody id="timelineBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title">
+          <span>📊 Engagement Terakhir di Facebook Page</span>
+          <span class="pill pill-info">Graph API v21</span>
+        </div>
+        <div id="engagementBox" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Full 21-Episode Catalog -->
+    <section class="card">
+      <div class="sec-title">
+        <span>🗂️ Katalog Antrean 17 Tool + Putaran 2 (21 Episode)</span>
+      </div>
+      <div class="toolbar">
+        <input id="searchCatalog" type="search" placeholder="Cari tool atau kategori..." />
+        <select id="filterRound">
+          <option value="all">Semua Putaran</option>
+          <option value="1">Putaran 1 (17 Tool)</option>
+          <option value="2">Putaran 2 (Kompilasi Top 3)</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Judul & Hook</th>
+              <th>Kategori</th>
+              <th>Feed + Story</th>
+              <th>Reels 9:16</th>
+              <th>Link Tool</th>
+            </tr>
+          </thead>
+          <tbody id="catalogBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      DDWFLY Tools Autopilot Command Center · Repo: <a class="link" target="_blank" rel="noopener" href="https://github.com/ddwfly/ddwfly-fb-autopilot">ddwfly/ddwfly-fb-autopilot</a>
+    </footer>
+  </div>
+
+  <script>
+    let STATE = null;
+
+    function fmtWib(iso) {
+      if (!iso) return "-";
+      try {
+        return new Intl.DateTimeFormat("id-ID", {
+          timeZone: "Asia/Jakarta",
+          day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+        }).format(new Date(iso));
+      } catch { return iso.slice(0, 16); }
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function renderTimeline() {
+      const ch = document.getElementById("filterChannel").value;
+      const rows = (STATE.timeline || []).filter(r => ch === "all" || r.channel === ch);
+      const tbody = document.getElementById("timelineBody");
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty">Belum ada postingan tercatat untuk filter ini.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${esc(fmtWib(r.timestamp_utc))}</td>
+          <td><span class="pill ${r.channel === "reels" ? "pill-warn" : "pill-info"}">${esc(r.format)}</span></td>
+          <td><strong>${esc(r.slug)}</strong></td>
+          <td>${esc(r.intro)}</td>
+          <td>${r.comment_ok ? '<span class="pill pill-ok">✓ Link</span>' : '<span class="pill pill-warn">-</span>'}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchCatalog").value.trim().toLowerCase();
+      const rd = document.getElementById("filterRound").value;
+      const rows = (STATE.catalog || []).filter(item => {
+        if (rd !== "all" && String(item.round) !== rd) return false;
+        if (q && !(item.title + " " + item.category + " " + item.slug + " " + item.hook).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const tbody = document.getElementById("catalogBody");
+      tbody.innerHTML = rows.map((item, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>
+            <strong>${esc(item.title)}</strong>
+            <div class="meta-line">${esc(item.hook)}</div>
+          </td>
+          <td><span class="pill ${item.round === 2 ? "pill-warn" : "pill-info"}">${esc(item.category)}</span></td>
+          <td>${item.round === 2 ? '<span style="color:var(--muted)">Khusus Reels</span>' : (item.feed_posted ? '<span class="pill pill-ok">✓ Tayang</span>' : '<span class="pill pill-info">Antre</span>')}</td>
+          <td>${item.reels_posted ? '<span class="pill pill-ok">✓ Tayang</span>' : '<span class="pill pill-warn">Antre</span>'}</td>
+          <td><a class="link" target="_blank" rel="noopener" href="https://${esc(item.url)}">Buka ↗</a></td>
+        </tr>
+      `).join("");
+    }
+
+    async function boot() {
+      const res = await fetch("./data.json?t=" + Date.now());
+      STATE = await res.json();
+
+      document.getElementById("lastSync").textContent =
+        `Update terakhir Ops Agent: ${STATE.generated_at_wib} · ${STATE.schedules.ops_agent}`;
+
+      const badge = document.getElementById("agentBadge");
+      if (STATE.agent.status === "active") {
+        badge.className = "pill pill-ok";
+        badge.textContent = "● AUTOPILOT AKTIF";
+      } else {
+        badge.className = "pill pill-err";
+        badge.textContent = "▲ PERLU PERHATIAN";
+      }
+
+      if (STATE.facebook.page_link) {
+        document.getElementById("fbPageBtn").href = STATE.facebook.page_link;
+      }
+
+      // KPIs
+      const st = STATE.stats;
+      document.getElementById("kpiFeed").textContent = `${st.feed_cycle_done} / ${st.feed_cycle_total}`;
+      document.getElementById("barFeed").style.width = `${Math.round((st.feed_cycle_done / Math.max(1, st.feed_cycle_total)) * 100)}%`;
+
+      document.getElementById("kpiReels").textContent = `${st.reels_cycle_done} / ${st.reels_cycle_total}`;
+      document.getElementById("barReels").style.width = `${Math.round((st.reels_cycle_done / Math.max(1, st.reels_cycle_total)) * 100)}%`;
+
+      const fol = STATE.facebook.followers_count;
+      document.getElementById("kpiFollowers").textContent = fol !== null && fol !== undefined ? fol : "—";
+      document.getElementById("kpiTokenSub").textContent =
+        `Page: ${STATE.facebook.page_name} · Token: ${STATE.facebook.token_status}`;
+
+      document.getElementById("kpiTotal").textContent =
+        st.total_feed_story_published + st.total_reels_published;
+      document.getElementById("kpiLastIntro").textContent =
+        `Feed/Story: ${st.total_feed_story_published} · Reels: ${st.total_reels_published} (Intro: ${st.last_reel_intro})`;
+
+      // Agent panel
+      const acBadge = document.getElementById("antiClashBadge");
+      acBadge.className = STATE.agent.anti_clash.action_taken ? "pill pill-warn" : "pill pill-ok";
+      acBadge.textContent = STATE.agent.anti_clash.action_taken ? "⚡ Bentrok Digeser" : "✓ Anti-Bentrok Aman";
+
+      document.getElementById("agentAlerts").innerHTML = (STATE.agent.alerts || []).map(a => `
+        <div class="alert-item ${esc(a.level)}">
+          <strong>${esc(a.title)}:</strong> ${esc(a.detail)}
+        </div>
+      `).join("");
+
+      document.getElementById("agentRecs").innerHTML = (STATE.agent.recommendations || []).map(r => `
+        <li>${esc(r)}</li>
+      `).join("");
+
+      // Next Up Feed
+      const nf = STATE.next_up.feed_story;
+      document.getElementById("nextFeedBox").innerHTML = nf ? `
+        <img class="next-thumb" src="${esc(nf.image_url)}" alt="${esc(nf.title)}" onerror="this.style.display='none'" />
+        <div>
+          <span class="pill pill-info">${esc(nf.category)}</span>
+          <div style="font-size:1.02rem; font-weight:800; margin-top:6px;">${esc(nf.title)}</div>
+          <div class="meta-line">Slug: <code>${esc(nf.slug)}</code></div>
+          <div class="meta-line">${esc(nf.first_comment)}</div>
+        </div>
+      ` : '<div class="empty">Tidak ada antrean Feed.</div>';
+
+      // Next Up Reels
+      const nr = STATE.next_up.reels;
+      document.getElementById("nextReelsBox").innerHTML = nr ? `
+        <div class="next-badge-box">🎬 REELS<br>9:16<br><span style="font-size:0.65rem;opacity:.85;margin-top:4px;">Remotion + VO</span></div>
+        <div>
+          <span class="pill pill-warn">${esc(nr.category)}</span>
+          <div style="font-size:1.02rem; font-weight:800; margin-top:6px;">${esc(nr.title)}</div>
+          <div class="meta-line">Hook: "${esc(nr.hook)}"</div>
+          <div class="meta-line">Slug: <code>${esc(nr.slug)}</code> · Intro acak: D / DDWFLY / DDWFLY.COM</div>
+        </div>
+      ` : '<div class="empty">Tidak ada antrean Reels.</div>';
+
+      // FB Engagement
+      const eng = STATE.facebook.recent_engagement || [];
+      document.getElementById("engagementBox").innerHTML = eng.length ? `
+        <table>
+          <thead><tr><th>Postingan</th><th>Like</th><th>Komen</th></tr></thead>
+          <tbody>
+            ${eng.map(e => `
+              <tr>
+                <td>
+                  <a class="link" target="_blank" rel="noopener" href="${esc(e.permalink_url || STATE.facebook.page_link)}">${esc(e.snippet || e.id)}</a>
+                  <div class="meta-line">${esc(fmtWib(e.created_time))}</div>
+                </td>
+                <td>👍 ${e.likes}</td>
+                <td>💬 ${e.comments}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : '<div class="empty">Data engagement live akan terisi otomatis saat Ops Agent berjalan di GitHub Actions.</div>';
+
+      renderTimeline();
+      renderCatalog();
+    }
+
+    document.getElementById("filterChannel").addEventListener("change", renderTimeline);
+    document.getElementById("searchCatalog").addEventListener("input", renderCatalog);
+    document.getElementById("filterRound").addEventListener("change", renderCatalog);
+    boot().catch(err => {
+      document.getElementById("lastSync").textContent = "Gagal memuat data.json: " + err.message;
+    });
+  </script>
+</body>
+</html>

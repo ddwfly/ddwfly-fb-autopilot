@@ -83,11 +83,15 @@ def resolve_page_token(page_id: str, token: str) -> str:
 
 
 def pick_next_episode(campaigns: list, history: dict, forced_slug: str = "") -> dict:
-    if forced_slug:
+    target_slug = forced_slug or (history.get("agent_next_slug") or "")
+    if target_slug:
         for item in campaigns:
-            if item["slug"] == forced_slug:
+            if item["slug"] == target_slug:
+                if not forced_slug:
+                    print(f"[reels] Mengikuti antrean anti-bentrok dari Ops Agent: {target_slug}")
                 return item
-        raise SystemExit(f"[error] Slug '{forced_slug}' tidak ditemukan di data/reels_campaigns.json")
+        if forced_slug:
+            raise SystemExit(f"[error] Slug '{forced_slug}' tidak ditemukan di data/reels_campaigns.json")
 
     posted_cycle = set(history.get("cycle_slugs") or [])
     remaining = [c for c in campaigns if c["slug"] not in posted_cycle]
@@ -355,6 +359,7 @@ def main():
         cycle.append(item["slug"])
     history["cycle_slugs"] = cycle
     history["last_intro"] = intro_variant
+    history["agent_next_slug"] = ""
     posts = history.get("posts") or []
     posts.append({
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),

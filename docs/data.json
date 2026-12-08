@@ -1,0 +1,326 @@
+{
+  "generated_at_utc": "2026-12-08T13:47:11.068461+00:00",
+  "generated_at_wib": "08 Dec 2026, 20:47 WIB",
+  "repo": "ddwfly/ddwfly-fb-autopilot",
+  "schedules": {
+    "feed_story": "Setiap hari · 19:00 WIB (Feed 4:5 + Story 9:16)",
+    "reels": "Setiap 2 hari · 11:30 WIB (Remotion Reels 9:16 + VO)",
+    "ops_agent": "Setiap hari · 08:00 WIB + otomatis setelah publish"
+  },
+  "facebook": {
+    "checked": false,
+    "token_status": "local_mode",
+    "page_name": "DWFLY Tools",
+    "page_id": "1399672843240169",
+    "page_link": "https://www.facebook.com/1399672843240169",
+    "followers_count": null,
+    "fan_count": null,
+    "recent_engagement": [],
+    "error": ""
+  },
+  "stats": {
+    "feed_cycle_done": 1,
+    "feed_cycle_total": 17,
+    "reels_cycle_done": 0,
+    "reels_cycle_total": 21,
+    "total_feed_story_published": 2,
+    "total_reels_published": 0,
+    "last_reel_intro": "-"
+  },
+  "agent": {
+    "name": "DDWFLY Editorial & Ops Agent",
+    "status": "active",
+    "anti_clash": {
+      "status": "adjusted",
+      "action_taken": true,
+      "message": "Bentrok dicegah otomatis: Feed dijadwalkan 'pdf-tools', sehingga Agen menggeser Reels berikutnya ke 'youtube-subtitle'."
+    },
+    "alerts": [
+      {
+        "level": "info",
+        "title": "Mode Snapshot Lokal",
+        "detail": "Token FB tidak diset di lokal — cek live otomatis berjalan di GitHub Actions setiap 08:00 WIB."
+      },
+      {
+        "level": "warning",
+        "title": "Anti-Bentrok Aktif",
+        "detail": "Bentrok dicegah otomatis: Feed dijadwalkan 'pdf-tools', sehingga Agen menggeser Reels berikutnya ke 'youtube-subtitle'."
+      }
+    ],
+    "recommendations": [
+      "Pertahankan ritme aman warming-up: 1x Feed+Story (19:00 WIB) & 1x Reels tiap 2 hari (11:30 WIB).",
+      "Balas komentar pertama dari penonton dalam 1 jam pertama setelah tayang untuk dorong jangkauan organik Meta.",
+      "Fokus fase awal (0–100 followers): bagikan 1–2 Reels terbaik ke grup relevan (CPNS / Teknik Sipil / UMKM) secara natural."
+    ]
+  },
+  "next_up": {
+    "feed_story": {
+      "slug": "pdf-tools",
+      "title": "PDF Tools All-in-One",
+      "category": "PDF & Dokumen",
+      "image_url": "https://tools.ddwfly.com/assets/og/pdf-tools.png",
+      "first_comment": "Langsung pakai gratis di HP/PC tanpa login: https://tools.ddwfly.com/pdf-tools.html"
+    },
+    "reels": {
+      "slug": "youtube-subtitle",
+      "title": "YouTube Transkrip & SRT",
+      "category": "MEDIA & AI",
+      "hook": "Malas Ngetik Ulang Video YouTube? Ubah Jadi Teks 3 Detik!",
+      "url": "tools.ddwfly.com/youtube-subtitle.html",
+      "first_comment": "Coba gratis tanpa aplikasi di sini: https://tools.ddwfly.com/youtube-subtitle.html"
+    }
+  },
+  "timeline": [
+    {
+      "timestamp_utc": "",
+      "format": "STORY",
+      "channel": "feed_story",
+      "slug": "youtube-subtitle",
+      "post_id": "",
+      "comment_ok": false,
+      "intro": "-"
+    },
+    {
+      "timestamp_utc": "",
+      "format": "BOTH",
+      "channel": "feed_story",
+      "slug": "youtube-subtitle",
+      "post_id": "",
+      "comment_ok": false,
+      "intro": "-"
+    }
+  ],
+  "catalog": [
+    {
+      "slug": "pdf-tools",
+      "title": "PDF Tools All-in-One",
+      "category": "PDF STUDIO",
+      "url": "tools.ddwfly.com/pdf-tools.html",
+      "hook": "Jangan Bayar Fotocopy! Edit & TTD PDF Langsung di HP",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "youtube-subtitle",
+      "title": "YouTube Transkrip & SRT",
+      "category": "MEDIA & AI",
+      "url": "tools.ddwfly.com/youtube-subtitle.html",
+      "hook": "Malas Ngetik Ulang Video YouTube? Ubah Jadi Teks 3 Detik!",
+      "round": 1,
+      "feed_posted": true,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "kalkulator-plat-lantai",
+      "title": "StructCalc Pro SNI",
+      "category": "ENGINEERING SNI",
+      "url": "tools.ddwfly.com/kalkulator-plat-lantai.html",
+      "hook": "Anak Teknik Sipil Wajib Simpan! Hitung Plat & Balok 1 Klik",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "kalkulator-kpr",
+      "title": "Kalkulator KPR Rumah",
+      "category": "FINANSIAL",
+      "url": "tools.ddwfly.com/kalkulator-kpr.html",
+      "hook": "Mau Ambil KPR Rumah? Cek Dulu Total Bunganya Biar Aman!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "kalkulator-pph-21",
+      "title": "Kalkulator PPh 21 TER",
+      "category": "FINANSIAL & PAJAK",
+      "url": "tools.ddwfly.com/kalkulator-pph-21.html",
+      "hook": "Gaji Terpotong Pajak? Cek PPh 21 TER & Gaji Bersih di HP!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "kalkulator-kur",
+      "title": "Kalkulator KUR UMKM",
+      "category": "UMKM & MODAL",
+      "url": "tools.ddwfly.com/kalkulator-kur.html",
+      "hook": "Mau Ajukan KUR UMKM? Hitung Dulu Cicilannya Biar Nyaman!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "kalkulator-margin",
+      "title": "Kalkulator Margin UMKM",
+      "category": "BISNIS ONLINE",
+      "url": "tools.ddwfly.com/kalkulator-margin.html",
+      "hook": "Jualan Ramai Tapi Untung Tipis? Cek Harga Jualmu Sekarang!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "kalkulator-pesangon",
+      "title": "Kalkulator Pesangon PHK",
+      "category": "HAK KARYAWAN",
+      "url": "tools.ddwfly.com/kalkulator-pesangon.html",
+      "hook": "Karyawan Wajib Tahu! Hitung Hak Pesangon PP 35/2021",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "kalkulator-investasi",
+      "title": "Kalkulator Investasi",
+      "category": "FINANSIAL SEHAT",
+      "url": "tools.ddwfly.com/kalkulator-investasi.html",
+      "hook": "Nabung 500 Ribu per Bulan Jadi Berapa? Cek Bunga Majemuk!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "kalkulator-adsense",
+      "title": "Kalkulator AdSense",
+      "category": "BLOGGER & WEB",
+      "url": "tools.ddwfly.com/kalkulator-adsense.html",
+      "hook": "Punya Blog? Cek Estimasi Penghasilan AdSense Harianmu!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "kompres-foto",
+      "title": "Kompres Foto Online",
+      "category": "GAMBAR & CPNS",
+      "url": "tools.ddwfly.com/kompres-foto.html",
+      "hook": "Upload Pas Foto Ditolak Kebesaran? Kompres di HP 2 Detik!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "ubah-ukuran-gambar",
+      "title": "Resize & Konversi Foto",
+      "category": "EDIT FOTO HP",
+      "url": "tools.ddwfly.com/ubah-ukuran-gambar.html",
+      "hook": "Butuh Ubah Ukuran Foto 3x4 atau Produk? Gak Perlu Aplikasi!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "ai-voice-generator",
+      "title": "AI Voice Generator",
+      "category": "MEDIA & AI",
+      "url": "tools.ddwfly.com/ai-voice-generator.html",
+      "hook": "Malu Pakai Suara Sendiri? Bikin Voiceover Otomatis di HP!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "hitung-kata",
+      "title": "Penghitung Kata Online",
+      "category": "SKRIPSI & SEO",
+      "url": "tools.ddwfly.com/hitung-kata.html",
+      "hook": "Lagi Nulis Skripsi atau Artikel? Cek Jumlah Kata Instan!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "preview-serp",
+      "title": "Preview SERP Google",
+      "category": "SEO & BLOGGER",
+      "url": "tools.ddwfly.com/preview-serp.html",
+      "hook": "Judul Artikel Terpotong di Google? Cek Tampilannya Dulu!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "schema-generator",
+      "title": "Schema JSON-LD Generator",
+      "category": "SEO & BLOGGER",
+      "url": "tools.ddwfly.com/schema-generator.html",
+      "hook": "Mau Artikel Muncul Kaya Fitur di Google? Pakai Schema Ini!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "meta-tag-generator",
+      "title": "Meta Tag & Open Graph",
+      "category": "WEB & SEO",
+      "url": "tools.ddwfly.com/meta-tag-generator.html",
+      "hook": "Link Web Kosong Saat Dibagikan ke WA? Pasang Meta Tag Ini!",
+      "round": 1,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": true
+    },
+    {
+      "slug": "round2-top3-kantor",
+      "title": "Paket Hemat Kerja & CPNS",
+      "category": "PUTARAN 2 · TOP 3",
+      "url": "tools.ddwfly.com",
+      "hook": "3 Tool Gratis Wajib Anak Kantoran & Pelamar Kerja!",
+      "round": 2,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": false
+    },
+    {
+      "slug": "round2-top3-umkm",
+      "title": "Paket Cuan UMKM",
+      "category": "PUTARAN 2 · UMKM",
+      "url": "tools.ddwfly.com",
+      "hook": "3 Alat Gratis Wajib Penjual Online & UMKM Biar Makin Cuan!",
+      "round": 2,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": false
+    },
+    {
+      "slug": "round2-top3-kreator",
+      "title": "Paket Konten Kreator",
+      "category": "PUTARAN 2 · KREATOR",
+      "url": "tools.ddwfly.com",
+      "hook": "3 Tool Gratis Wajib Konten Kreator Reels & YouTube!",
+      "round": 2,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": false
+    },
+    {
+      "slug": "round2-top3-blogger",
+      "title": "Paket SEO & Blogger",
+      "category": "PUTARAN 2 · SEO",
+      "url": "tools.ddwfly.com",
+      "hook": "3 Tool SEO Gratis Wajib Blogger Biar Artikel Naik Halaman 1!",
+      "round": 2,
+      "feed_posted": false,
+      "reels_posted": false,
+      "has_feed_image": false
+    }
+  ]
+}

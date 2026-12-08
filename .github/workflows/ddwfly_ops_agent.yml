@@ -1,0 +1,44 @@
+name: DDWFLY Tools — Editorial & Ops Agent
+
+on:
+  schedule:
+    # Jalan otomatis setiap pagi pukul 08:00 WIB (01:00 UTC) untuk cek token, followers, & anti-bentrok
+    - cron: "0 1 * * *"
+  workflow_run:
+    workflows:
+      - "DDWFLY Tools — Facebook Page Auto-Publisher"
+      - "DDWFLY Tools — Facebook Reels Autopilot (Remotion)"
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ops-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run DDWFLY Editorial & Ops Agent
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: python scripts/ddwfly_ops_agent.py
+
+      - name: Commit updated Dashboard & Queue state
+        run: |
+          git config user.name "ddwfly"
+          git config user.email "lihlasrj4@gmail.com"
+          git add docs/data.json reels_history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(agent): update dashboard snapshot and anti-clash queue"
+            git push
+          fi
