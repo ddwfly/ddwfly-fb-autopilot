@@ -1,6 +1,6 @@
-# DDWFLY Tools — Facebook Page Autopilot (`flysavelink`)
+# DDWFLY Tools — Facebook Page Autopilot (`ddwfly`)
 
-Repositori otomatisasi khusus akun **`https://github.com/flysavelink`** (`lihlasrj4@gmail.com`) untuk mempromosikan 17 alat gratis **`https://tools.ddwfly.com`** ke **Facebook Page** secara terjadwal (100% terpisah dari Paduka Sambas).
+Repositori otomatisasi khusus akun **`https://github.com/ddwfly`** (`lihlasrj4@gmail.com`) untuk mempromosikan 17 alat gratis **`https://tools.ddwfly.com`** ke **Facebook Page** secara terjadwal (100% terpisah dari Paduka Sambas).
 
 ## Fitur Utama
 - **Rotasi otomatis 17 alat** (`data/tools_campaigns.json`) menggunakan gambar OG Card resmi (`https://tools.ddwfly.com/assets/og/<slug>.png`).
@@ -10,17 +10,17 @@ Repositori otomatisasi khusus akun **`https://github.com/flysavelink`** (`lihlas
 
 ## Cara Aktivasi (3 Langkah)
 
-### 1. Buat Repo Kosong & Push ke Akun `flysavelink`
-Buat repo kosong bernama **`ddwfly-fb-autopilot`** di https://github.com/flysavelink, lalu jalankan di PowerShell:
+### 1. Buat Repo Kosong & Push ke Akun `ddwfly`
+Buat repo kosong bernama **`ddwfly-fb-autopilot`** di https://github.com/ddwfly, lalu jalankan di PowerShell:
 ```powershell
-gh auth login   # login dengan akun flysavelink (lihlasrj4@gmail.com)
-gh auth switch --user flysavelink
+gh auth login   # login dengan akun ddwfly (lihlasrj4@gmail.com)
+gh auth switch --user ddwfly
 cd D:\LIHLAS\GITHUB\ddwfly-fb-autopilot
 git push -u origin main
 ```
 
 ### 2. Isi 2 GitHub Secrets
-Buka `https://github.com/flysavelink/ddwfly-fb-autopilot/settings/secrets/actions`, lalu tambahkan:
+Buka `https://github.com/ddwfly/ddwfly-fb-autopilot/settings/secrets/actions`, lalu tambahkan:
 - `FB_PAGE_ID` — ID Facebook Page baru Anda (`DDWFLY Tools`)
 - `FB_PAGE_ACCESS_TOKEN` — Long-Lived Page Access Token dari Meta Graph API Explorer
 
