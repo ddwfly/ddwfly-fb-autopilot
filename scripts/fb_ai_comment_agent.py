@@ -138,7 +138,8 @@ def generate_ai_reply(api_key: str, post_text: str, commenter_name: str, comment
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.65,
-            "maxOutputTokens": 220,
+            "maxOutputTokens": 512,
+            "thinkingConfig": {"thinkingBudget": 0},
         },
     }).encode("utf-8")
 
