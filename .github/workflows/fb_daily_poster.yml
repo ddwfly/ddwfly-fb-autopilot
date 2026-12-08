@@ -2,8 +2,7 @@ name: DDWFLY Tools — Facebook Page Auto-Publisher
 
 on:
   schedule:
-    # 11:30 WIB (04:30 UTC) dan 19:00 WIB (12:00 UTC) setiap hari
-    - cron: "30 4 * * *"
+    # Masa warming-up Page baru: 1x sehari pukul 19:00 WIB (12:00 UTC) agar aman dari filter spam Meta
     - cron: "0 12 * * *"
   workflow_dispatch:
     inputs:
