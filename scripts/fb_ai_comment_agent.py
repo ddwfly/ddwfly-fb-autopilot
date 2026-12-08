@@ -17,6 +17,7 @@ import datetime as dt
 import json
 import os
 import random
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -30,18 +31,18 @@ GEMINI_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-flash-
 MAX_REPLIES_PER_RUN = 3
 
 TOOLS_DIRECTORY = (
-    "Daftar alat gratis 100% di browser (tanpa aplikasi/login) di tools.ddwfly.com:\n"
-    "- PDF Tools (gabung KTP/PDF, TTD digital, kompres CPNS <=500KB, OCR): https://tools.ddwfly.com/pdf-tools.html\n"
-    "- YouTube Transkrip & Subtitle .SRT CapCut + Rekam Suara: https://tools.ddwfly.com/youtube-subtitle.html\n"
-    "- StructCalc Pro (Plat Lantai & Balok Beton SNI): https://tools.ddwfly.com/kalkulator-plat-lantai.html\n"
-    "- Kalkulator KPR Rumah (fixed + floating): https://tools.ddwfly.com/kalkulator-kpr.html\n"
-    "- Kalkulator PPh 21 TER & Gaji Bersih: https://tools.ddwfly.com/kalkulator-pph-21.html\n"
-    "- Kalkulator KUR UMKM: https://tools.ddwfly.com/kalkulator-kur.html\n"
-    "- Kalkulator Margin & Harga Jual: https://tools.ddwfly.com/kalkulator-margin.html\n"
-    "- Kalkulator Pesangon PP 35/2021: https://tools.ddwfly.com/kalkulator-pesangon.html\n"
-    "- Kalkulator Investasi Bunga Majemuk: https://tools.ddwfly.com/kalkulator-investasi.html\n"
-    "- Kompres Foto & Resize Gambar: https://tools.ddwfly.com/kompres-foto.html\n"
-    "- Portal Utama (17+ Tool Gratis): https://tools.ddwfly.com\n"
+    "Daftar alat gratis 100% di browser (tanpa aplikasi/login) di DDWFLY Tools:\n"
+    "- PDF Tools (gabung KTP/PDF, TTD digital, kompres CPNS <=500KB, OCR)\n"
+    "- YouTube Transkrip & Subtitle .SRT CapCut + Rekam Suara\n"
+    "- StructCalc Pro (Plat Lantai & Balok Beton SNI)\n"
+    "- Kalkulator KPR Rumah (fixed + floating)\n"
+    "- Kalkulator PPh 21 TER & Gaji Bersih\n"
+    "- Kalkulator KUR UMKM\n"
+    "- Kalkulator Margin & Harga Jual\n"
+    "- Kalkulator Pesangon PP 35/2021\n"
+    "- Kalkulator Investasi Bunga Majemuk\n"
+    "- Kompres Foto & Resize Gambar\n"
+    "- Portal Utama (17+ Tool Gratis DDWFLY Tools)\n"
 )
 
 
@@ -123,8 +124,9 @@ def generate_ai_reply(api_key: str, post_text: str, commenter_name: str, comment
         "ATURAN WAJIB (KEAMANAN PAGE MUDA):\n"
         "1. Jawab dalam Bahasa Indonesia yang santai, sopan, hangat seperti admin manusia asli (MAKSIMAL 2 kalimat singkat, <= 240 karakter).\n"
         "2. Jawaban HARUS relevan dan langsung menjawab pertanyaan/komentar pengguna berdasarkan konteks postingan.\n"
-        "3. DILARANG menaruh link URL jika pengguna tidak meminta link atau tidak menanyakan cara buka/webnya! "
-        "Hanya sertakan 1 link relevan dari daftar di atas JIKA pengguna memang minta link/web/cara akses.\n"
+        "3. ZERO-LINK RULE (MUTLAK): DILARANG KERAS menulis link URL, http, https, www, atau nama domain berakhiran .com/.html! "
+        "Jika pengguna meminta link atau cara membuka alat yang dibahas di postingan, arahkan ramah ke 'komentar paling atas'. "
+        "Jika pengguna bertanya alat lain yang berbeda dari postingan, sebutkan nama menunya lalu arahkan ke 'tombol Kunjungi Situs di profil Page kami'.\n"
         "4. Jika komentar berupa spam, promosi judi/pinjol/jualan tak terkait, kata kasar, SARA, politik, atau teks acak tidak jelas, "
         "balas HANYA dengan satu kata persis: SKIP\n"
         "5. Jangan gunakan tanda kutip di awal/akhir balasan, jangan terlalu formal seperti robot.\n\n"
@@ -163,6 +165,9 @@ def generate_ai_reply(api_key: str, post_text: str, commenter_name: str, comment
                 parts = (candidates[0].get("content") or {}).get("parts") or []
                 text = "".join(p.get("text", "") for p in parts).strip()
                 text = text.strip('"').strip("'").strip()
+                # Hard Zero-Link Guardrail: strip any accidental URL or domain
+                text = re.sub(r"https?://\S+|www\.\S+|\b[\w.-]+\.(?:com|html|id|org|net)\S*", "", text, flags=re.I)
+                text = re.sub(r"\s{2,}", " ", text).strip()
                 return text or "SKIP"
         except urllib.error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")
