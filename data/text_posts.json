@@ -1,114 +1,114 @@
 [
   {
-    "slug": "txt-cpns-ribet",
-    "type": "DISKUSI",
-    "topic": "CPNS & Lamaran Kerja",
-    "message": "Yang paling sering bikin pusing pas daftar kerja atau CPNS biasanya yang mana nih?\n\nA. Kompres pas foto di bawah 500 KB tanpa pecah\nB. Gabung KTP + KK + Ijazah jadi 1 file PDF\nC. Tanda tangan berkas PDF dari HP\n\nTulis hurufnya di komentar 👇",
-    "first_comment": "Kalau lagi butuh ketiganya gratis tanpa install aplikasi (100% aman di browser HP): https://tools.ddwfly.com/pdf-tools.html"
-  },
-  {
-    "slug": "txt-tips-privasi-ktp",
-    "type": "TIPS CEPAT",
-    "topic": "Privasi Dokumen",
-    "message": "Tips aman hari ini:\n\nJangan pernah upload foto KTP, KK, atau slip gaji ke situs kompres/PDF random yang mengirim file Anda ke server luar negeri.\n\nSelalu pastikan alat yang dipakai memproses file 100% lokal di browser HP/PC Anda, jadi dokumen pribadi tidak pernah meninggalkan perangkat.",
-    "first_comment": "Semua alat PDF & foto di DDWFLY Tools diproses 100% lokal di browser: https://tools.ddwfly.com/pdf-tools.html"
-  },
-  {
-    "slug": "txt-request-tool",
-    "type": "POLLING",
-    "topic": "Request Fitur Baru",
-    "message": "Kalau tim DDWFLY Tools bikin 1 alat online gratis baru minggu ini, Anda paling butuh alat atau kalkulator apa?\n\nMisalnya: kalkulator RAB bangunan, generator surat lamaran, kompres audio, atau lainnya?\n\nTulis saran Anda di komentar — yang paling banyak direquest langsung kami prioritaskan 👇",
+    "slug": "fb-tip-link-komentar",
+    "type": "TIPS FB",
+    "topic": "Jangkauan Organik",
+    "message": "Tips Facebook Pro & Page:\n\nJangan pernah taruh link website langsung di badan caption postingan. Algoritma Facebook tidak suka pengguna dibawa keluar dari aplikasi, jadi jangkauannya sering turun drastis.\n\nSolusinya: tulis caption bersih tanpa link, lalu taruh linknya di komentar pertama!\n\nSudah coba cara ini?",
     "first_comment": ""
   },
   {
-    "slug": "txt-kpr-floating",
-    "type": "TIPS CEPAT",
-    "topic": "KPR & Finansial",
-    "message": "Pesan penting sebelum tanda tangan akad KPR rumah:\n\nJangan cuma tergiur cicilan murah di masa bunga fixed 1–3 tahun pertama. Selalu hitung simulasi saat masuk bunga floating (biasanya 11%–13%), supaya cicilan bulan ke-37 tetap aman di kantong.\n\nAda yang lagi survei rumah tahun ini? Semangat ya!",
-    "first_comment": "Coba simulasi bunga fixed + floating gratis tanpa daftar: https://tools.ddwfly.com/kalkulator-kpr.html"
+    "slug": "fb-tip-60-menit",
+    "type": "TIPS FB",
+    "topic": "Algoritma Interaksi",
+    "message": "Rahasia 60 menit pertama setelah upload di Facebook:\n\nBegitu ada komentar masuk — sekecil apa pun — usahakan balas dalam 1 jam pertama dengan pertanyaan balik singkat.\n\nInteraksi 2 arah di awal adalah sinyal terkuat bagi Meta untuk mendorong postingan Anda ke beranda pengguna baru (non-followers).",
+    "first_comment": ""
   },
   {
-    "slug": "txt-youtube-catatan",
-    "type": "DISKUSI",
-    "topic": "Belajar & Konten",
-    "message": "Lebih suka belajar dari video YouTube 30 menit, atau langsung baca rangkuman teksnya dalam 2 menit?\n\nSekarang video kuliah, tutorial, atau ceramah di YouTube sebenarnya bisa langsung diambil teks transkrip bersihnya — bahkan diterjemahkan ke Bahasa Indonesia otomatis.",
-    "first_comment": "Coba ambil transkrip YouTube & subtitle .SRT CapCut gratis di sini: https://tools.ddwfly.com/youtube-subtitle.html"
+    "slug": "fb-tip-save-share",
+    "type": "TIPS FB",
+    "topic": "Rekomendasi Reels",
+    "message": "Di algoritma Facebook sekarang, 1 tombol SIMPAN (Save) atau BAGIKAN (Share) nilainya jauh lebih tinggi daripada 10 tombol Like.\n\nJadi kalau bikin konten tips atau Reels, tutup dengan ajakan ringan seperti: 'Simpan dulu biar gak lupa pas butuh!' — bukan cuma minta like.\n\nSetuju?",
+    "first_comment": ""
   },
   {
-    "slug": "txt-umkm-boncos",
-    "type": "TIPS CEPAT",
-    "topic": "UMKM & Jualan Online",
-    "message": "Kenapa banyak toko online orderannya ramai tiap hari, tapi pas akhir bulan uangnya kok terasa habis?\n\nPenyebab paling sering: biaya admin marketplace, ongkir gratis, dan voucher diskon belum dimasukkan ke rumus harga jual.\n\nMulai hari ini, cek margin bersih per produk dulu sebelum pasang promo ya!",
-    "first_comment": "Hitung harga jual ideal & profit bersih UMKM gratis: https://tools.ddwfly.com/kalkulator-margin.html"
+    "slug": "fb-tip-3-detik-reels",
+    "type": "TIPS REELS",
+    "topic": "Retensi Penonton",
+    "message": "Kenapa banyak Reels Facebook view-nya mentok di 200–500 saja?\n\nBiasanya karena 3 detik pertama terlalu lambat (cuma salam panjang atau intro kosong). Penonton scroll sangat cepat!\n\nMulai langsung dengan masalah atau manfaat utamanya di detik ke-1, supaya retensi tembus di atas 50%.",
+    "first_comment": ""
   },
   {
-    "slug": "txt-sipil-plat",
-    "type": "DISKUSI",
-    "topic": "Teknik Sipil",
-    "message": "Absen dulu nih — di sini ada anak Teknik Sipil, arsitek, drafter, atau kontraktor?\n\nBiasanya kalau mau cek cepat tulangan plat lantai dua arah atau balok beton SNI di lapangan, masih buka Excel di laptop atau sudah pakai kalkulator browser di HP?",
-    "first_comment": "Coba StructCalc Pro (Plat Lantai & Balok SNI + denah CAD 2D) gratis di browser: https://tools.ddwfly.com/kalkulator-plat-lantai.html"
+    "slug": "fb-tip-subtitle-mute",
+    "type": "TIPS REELS",
+    "topic": "Subtitle & Audio",
+    "message": "Tahukah Anda? Sebagian besar pengguna Facebook menonton Reels di tempat umum atau malam hari dalam posisi suara pelan/mute.\n\nMenambahkan teks judul jelas & subtitle berjalan di video membuat penonton tetap berhenti menonton meski tanpa suara.\n\nAnda biasanya tim nonton pakai suara atau mute?",
+    "first_comment": "Buat kreator yang butuh bikin subtitle .SRT CapCut cepat dari suara atau YouTube gratis: https://tools.ddwfly.com/youtube-subtitle.html"
   },
   {
-    "slug": "txt-pph21-gaji",
-    "type": "DISKUSI",
-    "topic": "Karyawan & Gaji",
-    "message": "Jujur nih, pas terima slip gaji tiap bulan, biasanya langsung cek angka bersihnya saja atau ikut ngecek rincian potongan PPh 21 TER dan BPJS-nya?\n\nPenting lho sesekali cross-check sendiri supaya paham hak potongan pajak sesuai status PTKP kita.",
-    "first_comment": "Cek simulasi PPh 21 TER & gaji bersih (100% rahasia di browser HP): https://tools.ddwfly.com/kalkulator-pph-21.html"
+    "slug": "fb-tip-invite-likers",
+    "type": "TIPS FB",
+    "topic": "Tambah Followers",
+    "message": "Cara gratis paling cepat menambah 100–500 followers pertama di Facebook Page:\n\nBuka postingan atau Reels yang ramai like → klik daftar orang yang memberi reaksi → ketuk tombol 'Undang' (Invite) di sebelah nama mereka.\n\nCara ini 100% resmi dari Facebook dan sering dilupakan pemula!",
+    "first_comment": ""
   },
   {
-    "slug": "txt-capcut-srt",
-    "type": "TIPS CEPAT",
-    "topic": "Konten Kreator",
-    "message": "Trik cepat buat konten kreator Reels & TikTok:\n\nDaripada capek ngetik teks subtitle manual satu-satu di CapCut, Anda bisa rekam suara bicara langsung jadi file .SRT otomatis (mendukung Bahasa Indonesia, Arab, sampai Jawa) lalu tinggal impor ke CapCut.\n\nHemat waktu edit sampai 70%!",
-    "first_comment": "Coba rekam suara langsung jadi subtitle .SRT gratis di browser: https://tools.ddwfly.com/youtube-subtitle.html"
+    "slug": "fb-tip-cek-rekomendasi",
+    "type": "TIPS FB",
+    "topic": "Kesehatan Page",
+    "message": "Wajib cek seminggu sekali buat pemilik FB Pro & Halaman:\n\nMasuk ke Dasbor Profesional → Rekomendasi Halaman (Page Recommendation).\n\nPastikan statusnya hijau 'Dapat Direkomendasikan' tanpa pelanggaran. Jika statusnya terganggu, sebagus apa pun konten Anda akan sulit masuk beranda orang baru.",
+    "first_comment": ""
   },
   {
-    "slug": "txt-nabung-majemuk",
-    "type": "TIPS CEPAT",
-    "topic": "Investasi",
-    "message": "Fakta menarik soal bunga majemuk (compound interest):\n\nMenabung rutin Rp 500 ribu/bulan dengan imbal hasil 8% per tahun selama 10 tahun bukan cuma terkumpul Rp 60 juta — tapi bisa tumbuh menjadi sekitar Rp 91 juta lebih!\n\nKuncinya bukan nominal besar di awal, tapi konsisten mulai lebih cepat.",
-    "first_comment": "Simulasikan target tabungan & investasi Anda gratis di sini: https://tools.ddwfly.com/kalkulator-investasi.html"
+    "slug": "fb-tip-4-format",
+    "type": "TIPS FB",
+    "topic": "Strategi Konten",
+    "message": "Jangan cuma upload 1 jenis konten saja di Facebook!\n\nKombinasi paling sehat untuk Page berkembang:\n1. Reels (9:16) → menarik penonton baru\n2. Foto/Poster (4:5) → gampang disimpan & dibagikan\n3. Status Teks Pendek → memancing komentar\n4. Story → menjaga pengikut lama tetap hangat\n\nFormat mana yang paling ramai di akun Anda?",
+    "first_comment": ""
   },
   {
-    "slug": "txt-blogger-seo",
-    "type": "DISKUSI",
-    "topic": "Blogger & SEO",
-    "message": "Rekan-rekan blogger & pemilik website, sekarang masih rutin cek tampilan judul artikel di Google (SERP Preview) dan pasang Schema JSON-LD sebelum publish?\n\nJudul yang kepotong di hasil pencarian HP sering bikin klik (CTR) turun drastis padahal artikelnya sudah bagus.",
-    "first_comment": "Cek Preview SERP & buat Schema JSON-LD gratis di sini: https://tools.ddwfly.com/preview-serp.html"
+    "slug": "fb-tip-ukuran-4x5",
+    "type": "TIPS FB",
+    "topic": "Desain Feed",
+    "message": "Tips kecil tapi berdampak besar untuk postingan gambar di Facebook:\n\nPakai rasio potret 4:5 (1080×1350 px), bukan persegi 1:1 atau melebar 16:9.\n\nKenapa? Rasio 4:5 mengambil ruang layar HP lebih tinggi saat orang scroll, sehingga mata penonton berhenti lebih lama!",
+    "first_comment": ""
   },
   {
-    "slug": "txt-ttd-pdf-hp",
-    "type": "TIPS CEPAT",
-    "topic": "Produktivitas HP",
-    "message": "Masih suka print surat cuma buat tanda tangan lalu di-scan lagi di tempat fotocopy?\n\nSekarang dari browser HP saja Anda sudah bisa gambar tanda tangan digital, geser posisinya pas di atas garis TTD dengan preview live, lalu langsung simpan jadi PDF rapi dalam 10 detik.\n\nLebih hemat kertas, hemat waktu, dan gratis!",
-    "first_comment": "Coba fitur TTD & Cap PDF langsung di browser HP: https://tools.ddwfly.com/pdf-tools.html"
+    "slug": "fb-tip-pin-post",
+    "type": "TIPS FB",
+    "topic": "Optimasi Profil",
+    "message": "Saat Reels Anda mulai viral, banyak orang akan klik nama Page Anda untuk kepo.\n\nSematkan (Pin) 1 postingan terbaik di paling atas profil yang langsung menjelaskan siapa Anda dan manfaat apa yang didapat jika mereka klik 'Ikuti'.\n\nKesan 3 detik pertama menentukan mereka jadi follower atau pergi!",
+    "first_comment": ""
   },
   {
-    "slug": "txt-kur-umkm",
-    "type": "TIPS CEPAT",
-    "topic": "Modal Usaha",
-    "message": "Tips buat pelaku UMKM yang mau ambil modal KUR:\n\nPastikan total cicilan bulanan maksimal 30% dari laba bersih usaha (bukan dari omzet kotor). Dengan begitu, arus kas harian tetap lega walaupun penjualan sedang sepi.\n\nSemoga usaha teman-teman makin lancar dan berkah!",
-    "first_comment": "Simulasi angsuran KUR tenor 12–60 bulan gratis: https://tools.ddwfly.com/kalkulator-kur.html"
+    "slug": "fb-tip-jangan-spam-grup",
+    "type": "TIPS FB",
+    "topic": "Keamanan Akun",
+    "message": "Hati-hati buat akun Facebook baru: jangan bagikan postingan ke 10 grup sekaligus dalam waktu singkat!\n\nSistem keamanan Meta langsung menandainya sebagai perilaku spam dan bisa membatasi jangkauan akun.\n\nCukup share ke 1–2 grup yang benar-benar relevan dengan kalimat pengantar yang natural.",
+    "first_comment": ""
   },
   {
-    "slug": "txt-hp-penuh",
-    "type": "DISKUSI",
-    "topic": "Tips HP",
-    "message": "Setuju gak, memori HP sekarang cepat penuh bukan cuma gara-gara foto, tapi karena kebanyakan install aplikasi yang cuma dipakai sebulan sekali (aplikasi PDF, aplikasi kompres foto, aplikasi resize)?\n\nPadahal semua tugas ringan itu sekarang bisa beres langsung lewat browser tanpa install apa-apa.",
-    "first_comment": "17+ alat gratis langsung dari browser tanpa install: https://tools.ddwfly.com"
+    "slug": "fb-tip-musik-original",
+    "type": "TIPS REELS",
+    "topic": "Hak Cipta Audio",
+    "message": "Sering kena klaim hak cipta atau video dibisukan di Facebook Reels?\n\nPastikan selalu pakai audio dari Meta Sound Collection atau musik latar original bebas hak cipta.\n\nSatu kali kena pelanggaran hak cipta bisa menghambat monetisasi dan rekomendasi halaman!",
+    "first_comment": ""
   },
   {
-    "slug": "txt-pesangon-pp35",
-    "type": "TIPS CEPAT",
-    "topic": "Hak Pekerja",
-    "message": "Setiap karyawan sebaiknya tahu 3 komponen utama hak saat berakhirnya masa kerja menurut PP 35/2021:\n\n1. Uang Pesangon\n2. Uang Penghargaan Masa Kerja (UPMK)\n3. Uang Penggantian Hak (sisa cuti, dll.)\n\nMengetahui rumusnya sejak awal bikin kita lebih siap saat berdiskusi dengan HRD.",
-    "first_comment": "Hitung estimasi pesangon PP 35/2021 secara rahasia & gratis: https://tools.ddwfly.com/kalkulator-pesangon.html"
+    "slug": "fb-tip-jam-tayang",
+    "type": "TIPS FB",
+    "topic": "Jadwal Upload",
+    "message": "Kapan jam paling ramai pengguna Facebook di Indonesia?\n\nTiga jam emas yang paling sering stabil:\n• Pagi santai: 07:00 – 08:30 WIB\n• Istirahat siang: 11:30 – 13:30 WIB\n• Santai malam: 19:00 – 21:00 WIB\n\nTapi yang jauh lebih penting dari jam sakti adalah KONSISTENSI tayang di jam yang sama.",
+    "first_comment": ""
   },
   {
-    "slug": "txt-meta-wa",
-    "type": "TIPS CEPAT",
-    "topic": "Web Developer",
-    "message": "Pernah share link website sendiri ke WhatsApp atau Facebook tapi tampilannya cuma teks biru polos tanpa gambar thumbnail?\n\nItu tandanya tag Open Graph (og:title, og:description, og:image) belum terpasang di bagian <head> HTML. Begitu dipasang, klik dari sosmed biasanya langsung naik signifikan!",
-    "first_comment": "Generate Meta Tag & Open Graph HTML otomatis gratis: https://tools.ddwfly.com/meta-tag-generator.html"
+    "slug": "fb-tip-watermark-tiktok",
+    "type": "TIPS REELS",
+    "topic": "Kualitas Video",
+    "message": "Tips penting buat kreator Reels Facebook:\n\nHindari re-upload video yang masih ada watermark aplikasi sebelah (seperti logo TikTok atau CapCut di akhir video).\n\nMeta secara resmi menurunkan prioritas rekomendasi untuk video ber-watermark platform lain. Selalu render bersih tanpa watermark!",
+    "first_comment": ""
+  },
+  {
+    "slug": "fb-tip-balas-komentar-aman",
+    "type": "TIPS FB",
+    "topic": "Etika Komentar",
+    "message": "Tips aman membalas komentar di Page baru:\n\nJangan balas semua komentar dengan teks copy-paste yang sama persis, apalagi menempel link yang sama berulang-ulang di setiap balasan.\n\nBalas singkat sesuai pertanyaan mereka — kalau sudah ada link di komentar pertama, cukup arahkan mereka baca komentar paling atas!",
+    "first_comment": ""
+  },
+  {
+    "slug": "fb-tip-safe-zone-reels",
+    "type": "TIPS REELS",
+    "topic": "Desain Video",
+    "message": "Kesalahan paling sering saat bikin teks di Facebook Reels:\n\nMenaruh teks terlalu ke bawah atau terlalu mepet kanan, akhirnya ketutupan caption dan tombol Like/Share Facebook!\n\nSelalu sisakan area aman (safe zone) di bagian bawah dan kanan layar agar teks tetap terbaca jelas di semua tipe HP.",
+    "first_comment": ""
   }
 ]
