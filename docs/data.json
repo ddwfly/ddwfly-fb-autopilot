@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-08T16:28:22.165098+00:00",
-  "generated_at_wib": "08 Dec 2026, 23:28 WIB",
+  "generated_at_utc": "2026-12-08T16:41:50.303051+00:00",
+  "generated_at_wib": "08 Dec 2026, 23:41 WIB",
   "repo": "ddwfly/ddwfly-fb-autopilot",
   "schedules": {
     "feed_story": "Setiap hari · 19:00 WIB (Feed 4:5 + Story 9:16)",
@@ -88,20 +88,20 @@
   },
   "timeline": [
     {
-      "timestamp_utc": "",
+      "timestamp_utc": "2026-12-08T09:08:52.802737+00:00",
       "format": "STORY",
       "channel": "feed_story",
       "slug": "youtube-subtitle",
-      "post_id": "",
+      "post_id": "2380323796051700",
       "comment_ok": false,
       "intro": "-"
     },
     {
-      "timestamp_utc": "",
+      "timestamp_utc": "2026-12-08T08:47:07.493985+00:00",
       "format": "BOTH",
       "channel": "feed_story",
       "slug": "youtube-subtitle",
-      "post_id": "",
+      "post_id": "1399672843240169_122095653627581386",
       "comment_ok": false,
       "intro": "-"
     }
