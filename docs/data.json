@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T16:12:39.357016+00:00",
+  "generated_at_utc": "2026-12-08T16:12:55.634180+00:00",
   "generated_at_wib": "08 Dec 2026, 23:12 WIB",
   "repo": "ddwfly/ddwfly-fb-autopilot",
   "schedules": {
@@ -80,10 +80,10 @@
       "first_comment": "Coba gratis tanpa aplikasi di sini: https://tools.ddwfly.com/youtube-subtitle.html"
     },
     "text_post": {
-      "slug": "txt-cpns-ribet",
-      "type": "DISKUSI",
-      "topic": "CPNS & Lamaran Kerja",
-      "snippet": "Yang paling sering bikin pusing pas daftar kerja atau CPNS biasanya yang mana nih?"
+      "slug": "fb-tip-link-komentar",
+      "type": "TIPS FB",
+      "topic": "Jangkauan Organik",
+      "snippet": "Tips Facebook Pro & Page:"
     }
   },
   "timeline": [
