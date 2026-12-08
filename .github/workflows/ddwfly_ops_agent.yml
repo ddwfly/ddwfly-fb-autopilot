@@ -9,6 +9,7 @@ on:
       - "DDWFLY Tools — Facebook Page Auto-Publisher"
       - "DDWFLY Tools — Facebook Reels Autopilot (Remotion)"
       - "DDWFLY Tools — Community & Text Post Agent"
+      - "DDWFLY Tools — AI Comment Reply Agent (Gemini)"
     types:
       - completed
   workflow_dispatch:

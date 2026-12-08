@@ -189,11 +189,11 @@
     .metric-val { font-size: 1.55rem; font-weight: 800; color: #fff; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .metric-sub { font-size: 0.74rem; color: var(--green); margin-top: 2px; }
 
-    /* ===== LUXURY 4 AGENT PILLARS & HUD COUNTDOWN ===== */
+    /* ===== LUXURY 5 AGENT PILLARS & HUD COUNTDOWN ===== */
     .grid-pillars {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+      gap: 15px;
     }
     .card {
       position: relative;
@@ -226,6 +226,7 @@
     .card.p-photo { --pillar-accent: linear-gradient(90deg, #00f2fe, #4facfe); }
     .card.p-reels { --pillar-accent: linear-gradient(90deg, #f59e0b, #f97316); }
     .card.p-text  { --pillar-accent: linear-gradient(90deg, #10b981, #059669); }
+    .card.p-ai    { --pillar-accent: linear-gradient(90deg, #ec4899, #f43f5e); }
     .card.p-agent { --pillar-accent: linear-gradient(90deg, #d946ef, #8b5cf6); }
 
     .card-head {
@@ -541,9 +542,9 @@
       </div>
     </section>
 
-    <!-- 4 LUXURY AGENT PILLARS WITH HUD DIGITAL COUNTDOWN -->
+    <!-- 5 LUXURY AGENT PILLARS WITH HUD DIGITAL COUNTDOWN -->
     <div class="section-title">
-      <span>⚡ 4 Pilar Agen Autopilot & HUD Countdown Live</span>
+      <span>⚡ 5 Pilar Agen Autopilot & HUD Countdown Live</span>
       <span id="antiClashTop" class="status-badge b-green">Anti-Bentrok Aktif</span>
     </div>
 
@@ -638,7 +639,37 @@
         </div>
       </article>
 
-      <!-- PILLAR 4: EDITORIAL & OPS AGENT -->
+      <!-- PILLAR 4: AI COMMENT REPLY (GEMINI) -->
+      <article class="card p-ai">
+        <div>
+          <div class="card-head">
+            <div class="card-title">🧠 AI Balas Komentar</div>
+            <span class="status-badge b-red">Gemini AI</span>
+          </div>
+          <div class="schedule-info">🕒 Jadwal: <strong>Tiap 3 jam (Max 3 balasan)</strong></div>
+          <div class="countdown-box">
+            <div class="countdown-label"><span class="countdown-radar" style="background:#ec4899;box-shadow:0 0 8px #ec4899;"></span> Cek Komentar Berikutnya</div>
+            <div class="countdown-val">
+              <span id="cdAiReply" class="timer-digits">--:--:--</span>
+              <span class="timer-target">Anti-Spam</span>
+            </div>
+          </div>
+          <div class="target-box">
+            <div class="target-header">
+              <span class="target-title">Total Balasan AI</span>
+              <span id="tcAiReply" class="target-count">0</span>
+            </div>
+            <div class="target-bar"><div class="target-fill" style="width:100%;background:linear-gradient(90deg,#ec4899,#f43f5e);"></div></div>
+          </div>
+        </div>
+        <div class="slots-container">
+          <div class="slots-header"><span>Status Kontekstual</span><span>5 Rem Aman</span></div>
+          <div id="slotAiReply" class="slot-item">Siap membalas komentar secara kontekstual (tanpa spam link).</div>
+          <a class="card-action" target="_blank" rel="noopener noreferrer" href="https://github.com/ddwfly/ddwfly-fb-autopilot/actions/workflows/fb_ai_comment_agent.yml">🧠 Jalankan / Uji AI di GitHub</a>
+        </div>
+      </article>
+
+      <!-- PILLAR 5: EDITORIAL & OPS AGENT -->
       <article class="card p-agent">
         <div>
           <div class="card-head">
@@ -848,6 +879,9 @@
       document.getElementById("cdReels").textContent = diffHMS(11, 30);
       document.getElementById("cdText").textContent = diffHMS(14, 30);
       document.getElementById("cdAgent").textContent = diffHMS(8, 0);
+      // Next 3-hour AI Comment check (:15 at 01,04,07,10,13,16,19,22 WIB)
+      const nextH = [1, 4, 7, 10, 13, 16, 19, 22].find(h => h > wib.getHours() || (h === wib.getHours() && 15 > wib.getMinutes()));
+      document.getElementById("cdAiReply").textContent = diffHMS(nextH !== undefined ? nextH : 1, 15);
     }
     setInterval(updateClock, 1000);
     updateClock();
@@ -987,7 +1021,7 @@
       STATE = await res.json();
 
       document.getElementById("lastSync").textContent =
-        `Sync terakhir Ops Agent: ${STATE.generated_at_wib} · 4 Agen Aktif`;
+        `Sync terakhir Ops Agent: ${STATE.generated_at_wib} · 5 Agen Aktif`;
 
       const tp = document.getElementById("tokenPill");
       if (STATE.facebook.token_status === "healthy") {
@@ -1028,6 +1062,12 @@
       const td = st.text_cycle_done || 0, tt = st.text_cycle_total || 16;
       document.getElementById("tcText").textContent = `${td}/${tt}`;
       document.getElementById("tfText").style.width = pct(td, tt);
+
+      document.getElementById("tcAiReply").textContent = `${st.total_ai_replies || 0} balasan`;
+      const lr = st.last_ai_reply;
+      document.getElementById("slotAiReply").innerHTML = lr && lr.reply_snippet
+        ? `<strong>Balasan Terakhir:</strong><span>"${esc(lr.reply_snippet)}"</span>`
+        : `<strong>Aktif · 5 Rem Pengaman</strong><span>Cek tiap 3 jam, max 3 balasan, link hanya jika diminta.</span>`;
 
       // Pillar Next-Up Slots
       const nf = STATE.next_up.feed_story;

@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""
+DDWFLY Tools — Contextual AI Comment Reply Agent (fb_ai_comment_agent.py)
+Uses Meta Graph API v21.0 + Gemini API (Free Tier) to reply naturally and
+relevantly to Facebook Page commenters with 5 strict anti-spam guardrails
+for young Pages:
+  1. Never replies to the Page's own comments or already-replied comments.
+  2. Max 3 replies per run (runs every 3 hours) with 15-35s random human delay.
+  3. Zero template copy-paste: Gemini reads both post context + commenter's exact words.
+  4. Never spams links: only includes a tools.ddwfly.com URL if commenter asks for link/access.
+  5. Automatically SKIPs spam, gibberish, hate/SARA, or bot promos.
+Pure Python 3.11 stdlib (zero external dependencies).
+"""
+
+import argparse
+import datetime as dt
+import json
+import os
+import random
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HISTORY_FILE = ROOT / "comment_replies_history.json"
+GRAPH_BASE = "https://graph.facebook.com/v21.0"
+GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"]
+MAX_REPLIES_PER_RUN = 3
+
+TOOLS_DIRECTORY = (
+    "Daftar alat gratis 100% di browser (tanpa aplikasi/login) di tools.ddwfly.com:\n"
+    "- PDF Tools (gabung KTP/PDF, TTD digital, kompres CPNS <=500KB, OCR): https://tools.ddwfly.com/pdf-tools.html\n"
+    "- YouTube Transkrip & Subtitle .SRT CapCut + Rekam Suara: https://tools.ddwfly.com/youtube-subtitle.html\n"
+    "- StructCalc Pro (Plat Lantai & Balok Beton SNI): https://tools.ddwfly.com/kalkulator-plat-lantai.html\n"
+    "- Kalkulator KPR Rumah (fixed + floating): https://tools.ddwfly.com/kalkulator-kpr.html\n"
+    "- Kalkulator PPh 21 TER & Gaji Bersih: https://tools.ddwfly.com/kalkulator-pph-21.html\n"
+    "- Kalkulator KUR UMKM: https://tools.ddwfly.com/kalkulator-kur.html\n"
+    "- Kalkulator Margin & Harga Jual: https://tools.ddwfly.com/kalkulator-margin.html\n"
+    "- Kalkulator Pesangon PP 35/2021: https://tools.ddwfly.com/kalkulator-pesangon.html\n"
+    "- Kalkulator Investasi Bunga Majemuk: https://tools.ddwfly.com/kalkulator-investasi.html\n"
+    "- Kompres Foto & Resize Gambar: https://tools.ddwfly.com/kompres-foto.html\n"
+    "- Portal Utama (17+ Tool Gratis): https://tools.ddwfly.com\n"
+)
+
+
+def load_json(path: Path, default):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_json(path: Path, data):
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def graph_get(endpoint: str, params: dict) -> dict:
+    qs = urllib.parse.urlencode(params)
+    url = f"{GRAPH_BASE}/{endpoint.lstrip('/')}?{qs}"
+    req = urllib.request.Request(url, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Graph API GET HTTP {exc.code}: {body[:240]}") from exc
+
+
+def graph_post(endpoint: str, payload: dict) -> dict:
+    url = f"{GRAPH_BASE}/{endpoint.lstrip('/')}"
+    encoded = urllib.parse.urlencode(payload).encode("utf-8")
+    req = urllib.request.Request(url, data=encoded, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Graph API POST HTTP {exc.code}: {body[:240]}") from exc
+
+
+def resolve_page_token(page_id: str, token: str) -> str:
+    try:
+        data = graph_get("me/accounts", {"fields": "id,name,access_token", "access_token": token})
+        for pg in data.get("data") or []:
+            if str(pg.get("id")) == str(page_id) and pg.get("access_token"):
+                return pg["access_token"]
+    except Exception:
+        pass
+    return token
+
+
+def generate_ai_reply(api_key: str, post_text: str, commenter_name: str, comment_text: str) -> str:
+    """Call Gemini REST API (free tier) to craft a concise, human, contextual Indonesian reply."""
+    prompt = (
+        "Kamu adalah admin ramah dari Halaman Facebook 'DWFLY Tools' (portal 17+ alat online gratis "
+        "yang diproses 100% lokal di browser HP/PC tanpa install aplikasi dan tanpa login).\n\n"
+        f"{TOOLS_DIRECTORY}\n"
+        "ATURAN WAJIB (KEAMANAN PAGE MUDA):\n"
+        "1. Jawab dalam Bahasa Indonesia yang santai, sopan, hangat seperti admin manusia asli (MAKSIMAL 2 kalimat singkat, <= 240 karakter).\n"
+        "2. Jawaban HARUS relevan dan langsung menjawab pertanyaan/komentar pengguna berdasarkan konteks postingan.\n"
+        "3. DILARANG menaruh link URL jika pengguna tidak meminta link atau tidak menanyakan cara buka/webnya! "
+        "Hanya sertakan 1 link relevan dari daftar di atas JIKA pengguna memang minta link/web/cara akses.\n"
+        "4. Jika komentar berupa spam, promosi judi/pinjol/jualan tak terkait, kata kasar, SARA, politik, atau teks acak tidak jelas, "
+        "balas HANYA dengan satu kata persis: SKIP\n"
+        "5. Jangan gunakan tanda kutip di awal/akhir balasan, jangan terlalu formal seperti robot.\n\n"
+        f"Konteks Postingan Page:\n{post_text[:500]}\n\n"
+        f"Nama Pengomentar: {commenter_name or 'Kak'}\n"
+        f"Komentar Pengguna:\n{comment_text[:400]}\n\n"
+        "Balasan Admin (atau SKIP):"
+    )
+
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.65,
+            "maxOutputTokens": 180,
+        },
+    }).encode("utf-8")
+
+    last_err = None
+    for model in GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={urllib.parse.quote(api_key)}"
+        req = urllib.request.Request(
+            url,
+            data=body,
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    return "SKIP"
+                parts = (candidates[0].get("content") or {}).get("parts") or []
+                text = "".join(p.get("text", "") for p in parts).strip()
+                text = text.strip('"').strip("'").strip()
+                return text or "SKIP"
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            last_err = f"{model} HTTP {exc.code}: {err_body[:200]}"
+            continue
+        except Exception as exc:
+            last_err = f"{model}: {exc}"
+            continue
+
+    raise RuntimeError(f"Gemini API gagal di semua model: {last_err}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="DDWFLY AI Contextual Comment Reply Agent")
+    parser.add_argument("--dry-run", action="store_true", help="Simulasi balasan AI tanpa mengirim ke Facebook")
+    parser.add_argument("--test-comment", default="", help="Uji respon Gemini dengan contoh komentar simulasi")
+    args = parser.parse_args()
+
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not gemini_key:
+        raise SystemExit("[error] GEMINI_API_KEY belum diset di GitHub Secrets / environment.")
+
+    # Optional self-test mode to verify Gemini API quality immediately
+    if args.test_comment:
+        sample_post = (
+            "PDF Tools All-in-One: Gabung KTP depan-belakang, tanda tangan digital, "
+            "kompres PDF CPNS <= 500 KB, & OCR scan teks langsung di browser HP 100% lokal."
+        )
+        reply = generate_ai_reply(gemini_key, sample_post, "Budi", args.test_comment)
+        print(f"[ai-comment] TEST COMMENT: {args.test_comment}")
+        print(f"[ai-comment] AI REPLY    : {reply}")
+        if args.dry_run:
+            return
+
+    page_id = os.environ.get("FB_PAGE_ID", "").strip()
+    token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
+    if not page_id or not token:
+        raise SystemExit("[error] FB_PAGE_ID dan FB_PAGE_ACCESS_TOKEN wajib diset.")
+
+    page_token = resolve_page_token(page_id, token)
+    history = load_json(HISTORY_FILE, {"replied_ids": [], "replies": []})
+    replied_set = set(history.get("replied_ids") or [])
+
+    posts_res = graph_get(
+        f"{page_id}/posts",
+        {
+            "fields": "id,message,created_time,comments.limit(20){id,message,from,created_time,comment_count}",
+            "limit": "10",
+            "access_token": page_token,
+        },
+    )
+    posts = posts_res.get("data") or []
+    print(f"[ai-comment] Memeriksa komentar di {len(posts)} postingan terbaru...")
+
+    sent_count = 0
+    for post in posts:
+        if sent_count >= MAX_REPLIES_PER_RUN:
+            break
+        post_msg = post.get("message") or "Postingan DDWFLY Tools"
+        comments = (post.get("comments") or {}).get("data") or []
+
+        for c in comments:
+            if sent_count >= MAX_REPLIES_PER_RUN:
+                break
+            cid = str(c.get("id") or "")
+            c_msg = (c.get("message") or "").strip()
+            author = c.get("from") or {}
+            author_id = str(author.get("id") or "")
+            author_name = (author.get("name") or "").split()[0] if author.get("name") else ""
+
+            # Guardrail 1: Skip empty, own Page comments, already-replied comments, or comments with existing replies
+            if not cid or not c_msg:
+                continue
+            if author_id == str(page_id):
+                continue
+            if cid in replied_set or int(c.get("comment_count") or 0) > 0:
+                continue
+
+            reply_text = generate_ai_reply(gemini_key, post_msg, author_name, c_msg)
+            if not reply_text or reply_text.upper() == "SKIP":
+                print(f"[ai-comment] SKIP komentar {cid}: '{c_msg[:60]}'")
+                replied_set.add(cid)
+                continue
+
+            print(f"[ai-comment] Komentar ({cid}): '{c_msg[:70]}'")
+            print(f"[ai-comment] Balasan AI      : '{reply_text}'")
+
+            if args.dry_run:
+                sent_count += 1
+                continue
+
+            # Guardrail 2: Human-like random delay between replies
+            if sent_count > 0:
+                delay = random.randint(15, 32)
+                print(f"[ai-comment] Jeda aman {delay} detik sebelum balasan berikutnya...")
+                time.sleep(delay)
+
+            res = graph_post(
+                f"{cid}/comments",
+                {"message": reply_text, "access_token": page_token},
+            )
+            reply_id = str(res.get("id") or "")
+            print(f"[ai-comment] Terkirim! reply_id={reply_id}")
+
+            replied_set.add(cid)
+            recs = history.get("replies") or []
+            recs.append({
+                "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "post_id": post.get("id", ""),
+                "comment_id": cid,
+                "reply_id": reply_id,
+                "comment_snippet": c_msg[:80],
+                "reply_snippet": reply_text[:120],
+            })
+            history["replies"] = recs[-100:]
+            sent_count += 1
+
+    if not args.dry_run and sent_count > 0:
+        history["replied_ids"] = list(replied_set)[-500:]
+        save_json(HISTORY_FILE, history)
+        print(f"[ai-comment] Selesai: {sent_count} balasan terkirim & dicatat.")
+    else:
+        print(f"[ai-comment] Selesai: {sent_count} komentar diproses (dry_run={args.dry_run}).")
+
+
+if __name__ == "__main__":
+    main()

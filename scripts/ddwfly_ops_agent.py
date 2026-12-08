@@ -25,6 +25,7 @@ TEXT_POSTS_FILE = ROOT / "data" / "text_posts.json"
 FEED_HISTORY_FILE = ROOT / "history.json"
 REELS_HISTORY_FILE = ROOT / "reels_history.json"
 TEXT_HISTORY_FILE = ROOT / "text_history.json"
+COMMENT_REPLIES_FILE = ROOT / "comment_replies_history.json"
 DOCS_DIR = ROOT / "docs"
 DASHBOARD_DATA_FILE = DOCS_DIR / "data.json"
 GRAPH_BASE = "https://graph.facebook.com/v21.0"
@@ -263,6 +264,7 @@ def main():
     feed_history = load_json(FEED_HISTORY_FILE, {"cycle_slugs": [], "posts": []})
     reels_history = load_json(REELS_HISTORY_FILE, {"cycle_slugs": [], "last_intro": "", "posts": []})
     text_history = load_json(TEXT_HISTORY_FILE, {"cycle_slugs": [], "posts": []})
+    comment_replies = load_json(COMMENT_REPLIES_FILE, {"replied_ids": [], "replies": []})
 
     page_id = os.environ.get("FB_PAGE_ID", "").strip()
     token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
@@ -351,6 +353,8 @@ def main():
             "total_feed_story_published": len(feed_history.get("posts") or []),
             "total_reels_published": len(reels_history.get("posts") or []),
             "total_text_published": len(text_history.get("posts") or []),
+            "total_ai_replies": len(comment_replies.get("replies") or []),
+            "last_ai_reply": (comment_replies.get("replies") or [{}])[-1] if comment_replies.get("replies") else None,
             "last_reel_intro": reels_history.get("last_intro") or "-",
         },
         "agent": {

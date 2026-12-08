@@ -1,0 +1,58 @@
+name: DDWFLY Tools — AI Comment Reply Agent (Gemini)
+
+on:
+  schedule:
+    # Jadwal aman Page muda: cek setiap 3 jam (maksimal 3 balasan/run + jeda acak)
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simulasi saja (true = tidak mengirim balasan ke Facebook)"
+        required: false
+        default: "false"
+      test_comment:
+        description: "Opsional: uji respon Gemini AI dengan contoh komentar (misal: Kak bisa kompres PDF CPNS di iPhone?)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  ai-comment-reply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Contextual AI Comment Reply Agent
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ -n "${{ github.event.inputs.test_comment }}" ]; then
+            python scripts/fb_ai_comment_agent.py $ARGS --test-comment "${{ github.event.inputs.test_comment }}"
+          else
+            python scripts/fb_ai_comment_agent.py $ARGS
+          fi
+
+      - name: Commit updated comment_replies_history.json
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "ddwfly"
+          git config user.email "lihlasrj4@gmail.com"
+          git add comment_replies_history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ai-comment): record contextual AI comment replies"
+            git push
+          fi
