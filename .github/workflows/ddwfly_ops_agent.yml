@@ -8,6 +8,7 @@ on:
     workflows:
       - "DDWFLY Tools — Facebook Page Auto-Publisher"
       - "DDWFLY Tools — Facebook Reels Autopilot (Remotion)"
+      - "DDWFLY Tools — Community & Text Post Agent"
     types:
       - completed
   workflow_dispatch:

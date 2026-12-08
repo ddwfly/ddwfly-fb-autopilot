@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "txt-cpns-ribet",
+    "type": "DISKUSI",
+    "topic": "CPNS & Lamaran Kerja",
+    "message": "Yang paling sering bikin pusing pas daftar kerja atau CPNS biasanya yang mana nih?\n\nA. Kompres pas foto di bawah 500 KB tanpa pecah\nB. Gabung KTP + KK + Ijazah jadi 1 file PDF\nC. Tanda tangan berkas PDF dari HP\n\nTulis hurufnya di komentar 👇",
+    "first_comment": "Kalau lagi butuh ketiganya gratis tanpa install aplikasi (100% aman di browser HP): https://tools.ddwfly.com/pdf-tools.html"
+  },
+  {
+    "slug": "txt-tips-privasi-ktp",
+    "type": "TIPS CEPAT",
+    "topic": "Privasi Dokumen",
+    "message": "Tips aman hari ini:\n\nJangan pernah upload foto KTP, KK, atau slip gaji ke situs kompres/PDF random yang mengirim file Anda ke server luar negeri.\n\nSelalu pastikan alat yang dipakai memproses file 100% lokal di browser HP/PC Anda, jadi dokumen pribadi tidak pernah meninggalkan perangkat.",
+    "first_comment": "Semua alat PDF & foto di DDWFLY Tools diproses 100% lokal di browser: https://tools.ddwfly.com/pdf-tools.html"
+  },
+  {
+    "slug": "txt-request-tool",
+    "type": "POLLING",
+    "topic": "Request Fitur Baru",
+    "message": "Kalau tim DDWFLY Tools bikin 1 alat online gratis baru minggu ini, Anda paling butuh alat atau kalkulator apa?\n\nMisalnya: kalkulator RAB bangunan, generator surat lamaran, kompres audio, atau lainnya?\n\nTulis saran Anda di komentar — yang paling banyak direquest langsung kami prioritaskan 👇",
+    "first_comment": ""
+  },
+  {
+    "slug": "txt-kpr-floating",
+    "type": "TIPS CEPAT",
+    "topic": "KPR & Finansial",
+    "message": "Pesan penting sebelum tanda tangan akad KPR rumah:\n\nJangan cuma tergiur cicilan murah di masa bunga fixed 1–3 tahun pertama. Selalu hitung simulasi saat masuk bunga floating (biasanya 11%–13%), supaya cicilan bulan ke-37 tetap aman di kantong.\n\nAda yang lagi survei rumah tahun ini? Semangat ya!",
+    "first_comment": "Coba simulasi bunga fixed + floating gratis tanpa daftar: https://tools.ddwfly.com/kalkulator-kpr.html"
+  },
+  {
+    "slug": "txt-youtube-catatan",
+    "type": "DISKUSI",
+    "topic": "Belajar & Konten",
+    "message": "Lebih suka belajar dari video YouTube 30 menit, atau langsung baca rangkuman teksnya dalam 2 menit?\n\nSekarang video kuliah, tutorial, atau ceramah di YouTube sebenarnya bisa langsung diambil teks transkrip bersihnya — bahkan diterjemahkan ke Bahasa Indonesia otomatis.",
+    "first_comment": "Coba ambil transkrip YouTube & subtitle .SRT CapCut gratis di sini: https://tools.ddwfly.com/youtube-subtitle.html"
+  },
+  {
+    "slug": "txt-umkm-boncos",
+    "type": "TIPS CEPAT",
+    "topic": "UMKM & Jualan Online",
+    "message": "Kenapa banyak toko online orderannya ramai tiap hari, tapi pas akhir bulan uangnya kok terasa habis?\n\nPenyebab paling sering: biaya admin marketplace, ongkir gratis, dan voucher diskon belum dimasukkan ke rumus harga jual.\n\nMulai hari ini, cek margin bersih per produk dulu sebelum pasang promo ya!",
+    "first_comment": "Hitung harga jual ideal & profit bersih UMKM gratis: https://tools.ddwfly.com/kalkulator-margin.html"
+  },
+  {
+    "slug": "txt-sipil-plat",
+    "type": "DISKUSI",
+    "topic": "Teknik Sipil",
+    "message": "Absen dulu nih — di sini ada anak Teknik Sipil, arsitek, drafter, atau kontraktor?\n\nBiasanya kalau mau cek cepat tulangan plat lantai dua arah atau balok beton SNI di lapangan, masih buka Excel di laptop atau sudah pakai kalkulator browser di HP?",
+    "first_comment": "Coba StructCalc Pro (Plat Lantai & Balok SNI + denah CAD 2D) gratis di browser: https://tools.ddwfly.com/kalkulator-plat-lantai.html"
+  },
+  {
+    "slug": "txt-pph21-gaji",
+    "type": "DISKUSI",
+    "topic": "Karyawan & Gaji",
+    "message": "Jujur nih, pas terima slip gaji tiap bulan, biasanya langsung cek angka bersihnya saja atau ikut ngecek rincian potongan PPh 21 TER dan BPJS-nya?\n\nPenting lho sesekali cross-check sendiri supaya paham hak potongan pajak sesuai status PTKP kita.",
+    "first_comment": "Cek simulasi PPh 21 TER & gaji bersih (100% rahasia di browser HP): https://tools.ddwfly.com/kalkulator-pph-21.html"
+  },
+  {
+    "slug": "txt-capcut-srt",
+    "type": "TIPS CEPAT",
+    "topic": "Konten Kreator",
+    "message": "Trik cepat buat konten kreator Reels & TikTok:\n\nDaripada capek ngetik teks subtitle manual satu-satu di CapCut, Anda bisa rekam suara bicara langsung jadi file .SRT otomatis (mendukung Bahasa Indonesia, Arab, sampai Jawa) lalu tinggal impor ke CapCut.\n\nHemat waktu edit sampai 70%!",
+    "first_comment": "Coba rekam suara langsung jadi subtitle .SRT gratis di browser: https://tools.ddwfly.com/youtube-subtitle.html"
+  },
+  {
+    "slug": "txt-nabung-majemuk",
+    "type": "TIPS CEPAT",
+    "topic": "Investasi",
+    "message": "Fakta menarik soal bunga majemuk (compound interest):\n\nMenabung rutin Rp 500 ribu/bulan dengan imbal hasil 8% per tahun selama 10 tahun bukan cuma terkumpul Rp 60 juta — tapi bisa tumbuh menjadi sekitar Rp 91 juta lebih!\n\nKuncinya bukan nominal besar di awal, tapi konsisten mulai lebih cepat.",
+    "first_comment": "Simulasikan target tabungan & investasi Anda gratis di sini: https://tools.ddwfly.com/kalkulator-investasi.html"
+  },
+  {
+    "slug": "txt-blogger-seo",
+    "type": "DISKUSI",
+    "topic": "Blogger & SEO",
+    "message": "Rekan-rekan blogger & pemilik website, sekarang masih rutin cek tampilan judul artikel di Google (SERP Preview) dan pasang Schema JSON-LD sebelum publish?\n\nJudul yang kepotong di hasil pencarian HP sering bikin klik (CTR) turun drastis padahal artikelnya sudah bagus.",
+    "first_comment": "Cek Preview SERP & buat Schema JSON-LD gratis di sini: https://tools.ddwfly.com/preview-serp.html"
+  },
+  {
+    "slug": "txt-ttd-pdf-hp",
+    "type": "TIPS CEPAT",
+    "topic": "Produktivitas HP",
+    "message": "Masih suka print surat cuma buat tanda tangan lalu di-scan lagi di tempat fotocopy?\n\nSekarang dari browser HP saja Anda sudah bisa gambar tanda tangan digital, geser posisinya pas di atas garis TTD dengan preview live, lalu langsung simpan jadi PDF rapi dalam 10 detik.\n\nLebih hemat kertas, hemat waktu, dan gratis!",
+    "first_comment": "Coba fitur TTD & Cap PDF langsung di browser HP: https://tools.ddwfly.com/pdf-tools.html"
+  },
+  {
+    "slug": "txt-kur-umkm",
+    "type": "TIPS CEPAT",
+    "topic": "Modal Usaha",
+    "message": "Tips buat pelaku UMKM yang mau ambil modal KUR:\n\nPastikan total cicilan bulanan maksimal 30% dari laba bersih usaha (bukan dari omzet kotor). Dengan begitu, arus kas harian tetap lega walaupun penjualan sedang sepi.\n\nSemoga usaha teman-teman makin lancar dan berkah!",
+    "first_comment": "Simulasi angsuran KUR tenor 12–60 bulan gratis: https://tools.ddwfly.com/kalkulator-kur.html"
+  },
+  {
+    "slug": "txt-hp-penuh",
+    "type": "DISKUSI",
+    "topic": "Tips HP",
+    "message": "Setuju gak, memori HP sekarang cepat penuh bukan cuma gara-gara foto, tapi karena kebanyakan install aplikasi yang cuma dipakai sebulan sekali (aplikasi PDF, aplikasi kompres foto, aplikasi resize)?\n\nPadahal semua tugas ringan itu sekarang bisa beres langsung lewat browser tanpa install apa-apa.",
+    "first_comment": "17+ alat gratis langsung dari browser tanpa install: https://tools.ddwfly.com"
+  },
+  {
+    "slug": "txt-pesangon-pp35",
+    "type": "TIPS CEPAT",
+    "topic": "Hak Pekerja",
+    "message": "Setiap karyawan sebaiknya tahu 3 komponen utama hak saat berakhirnya masa kerja menurut PP 35/2021:\n\n1. Uang Pesangon\n2. Uang Penghargaan Masa Kerja (UPMK)\n3. Uang Penggantian Hak (sisa cuti, dll.)\n\nMengetahui rumusnya sejak awal bikin kita lebih siap saat berdiskusi dengan HRD.",
+    "first_comment": "Hitung estimasi pesangon PP 35/2021 secara rahasia & gratis: https://tools.ddwfly.com/kalkulator-pesangon.html"
+  },
+  {
+    "slug": "txt-meta-wa",
+    "type": "TIPS CEPAT",
+    "topic": "Web Developer",
+    "message": "Pernah share link website sendiri ke WhatsApp atau Facebook tapi tampilannya cuma teks biru polos tanpa gambar thumbnail?\n\nItu tandanya tag Open Graph (og:title, og:description, og:image) belum terpasang di bagian <head> HTML. Begitu dipasang, klik dari sosmed biasanya langsung naik signifikan!",
+    "first_comment": "Generate Meta Tag & Open Graph HTML otomatis gratis: https://tools.ddwfly.com/meta-tag-generator.html"
+  }
+]

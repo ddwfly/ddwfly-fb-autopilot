@@ -21,8 +21,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FEED_CAMPAIGNS_FILE = ROOT / "data" / "tools_campaigns.json"
 REELS_CAMPAIGNS_FILE = ROOT / "data" / "reels_campaigns.json"
+TEXT_POSTS_FILE = ROOT / "data" / "text_posts.json"
 FEED_HISTORY_FILE = ROOT / "history.json"
 REELS_HISTORY_FILE = ROOT / "reels_history.json"
+TEXT_HISTORY_FILE = ROOT / "text_history.json"
 DOCS_DIR = ROOT / "docs"
 DASHBOARD_DATA_FILE = DOCS_DIR / "data.json"
 GRAPH_BASE = "https://graph.facebook.com/v21.0"
@@ -255,8 +257,10 @@ def main():
 
     feed_campaigns = load_json(FEED_CAMPAIGNS_FILE, [])
     reels_campaigns = load_json(REELS_CAMPAIGNS_FILE, [])
+    text_posts = load_json(TEXT_POSTS_FILE, [])
     feed_history = load_json(FEED_HISTORY_FILE, {"cycle_slugs": [], "posts": []})
     reels_history = load_json(REELS_HISTORY_FILE, {"cycle_slugs": [], "last_intro": "", "posts": []})
+    text_history = load_json(TEXT_HISTORY_FILE, {"cycle_slugs": [], "posts": []})
 
     page_id = os.environ.get("FB_PAGE_ID", "").strip()
     token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
@@ -291,10 +295,22 @@ def main():
             "comment_ok": bool(r.get("comment_id")),
             "intro": r.get("intro", "-"),
         })
+    for t in text_history.get("posts") or []:
+        timeline.append({
+            "timestamp_utc": t.get("timestamp_utc", ""),
+            "format": f"TEKS · {t.get('type', 'DISKUSI')}",
+            "channel": "text",
+            "slug": t.get("slug", ""),
+            "post_id": t.get("post_id", ""),
+            "comment_ok": bool(t.get("comment_id")),
+            "intro": "-",
+        })
     timeline.sort(key=lambda x: x.get("timestamp_utc", ""), reverse=True)
 
     feed_done_set = set(feed_history.get("cycle_slugs") or [])
     reels_done_set = set(reels_history.get("cycle_slugs") or [])
+    text_done_set = set(text_history.get("cycle_slugs") or [])
+    next_text = get_next_item(text_posts, text_history.get("cycle_slugs") or [])
 
     catalog = []
     for item in reels_campaigns:
@@ -319,6 +335,7 @@ def main():
         "schedules": {
             "feed_story": "Setiap hari · 19:00 WIB (Feed 4:5 + Story 9:16)",
             "reels": "Setiap 2 hari · 11:30 WIB (Remotion Reels 9:16 + VO)",
+            "text_post": "Senin, Rabu, Jumat · 14:30 WIB (Status Teks Diskusi)",
             "ops_agent": "Setiap hari · 08:00 WIB + otomatis setelah publish",
         },
         "facebook": fb_audit,
@@ -327,8 +344,11 @@ def main():
             "feed_cycle_total": len(feed_campaigns),
             "reels_cycle_done": len(reels_done_set),
             "reels_cycle_total": len(reels_campaigns),
+            "text_cycle_done": len(text_done_set),
+            "text_cycle_total": len(text_posts),
             "total_feed_story_published": len(feed_history.get("posts") or []),
             "total_reels_published": len(reels_history.get("posts") or []),
+            "total_text_published": len(text_history.get("posts") or []),
             "last_reel_intro": reels_history.get("last_intro") or "-",
         },
         "agent": {
@@ -357,6 +377,14 @@ def main():
                 "first_comment": next_reel["first_comment"],
             }
             if next_reel
+            else None,
+            "text_post": {
+                "slug": next_text["slug"],
+                "type": next_text["type"],
+                "topic": next_text["topic"],
+                "snippet": next_text["message"].splitlines()[0][:120],
+            }
+            if next_text
             else None,
         },
         "timeline": timeline[:40],

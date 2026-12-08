@@ -353,6 +353,7 @@
           <button class="btn" id="refreshBtn" type="button">🔄 Refresh</button>
           <a class="btn btn-primary" target="_blank" rel="noopener" href="https://github.com/ddwfly/ddwfly-fb-autopilot/actions/workflows/fb_daily_poster.yml">⚡ Feed/Story</a>
           <a class="btn btn-gold" target="_blank" rel="noopener" href="https://github.com/ddwfly/ddwfly-fb-autopilot/actions/workflows/fb_reels_autoposter.yml">🎬 Reels</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://github.com/ddwfly/ddwfly-fb-autopilot/actions/workflows/fb_text_post_agent.yml">💬 Teks</a>
           <a class="btn" target="_blank" rel="noopener" href="https://github.com/ddwfly/ddwfly-fb-autopilot/actions/workflows/ddwfly_ops_agent.yml">🤖 Ops Agent</a>
           <a class="btn" id="fbPageBtn" target="_blank" rel="noopener" href="https://www.facebook.com/1399672843240169">📘 Page FB</a>
         </div>
@@ -364,6 +365,7 @@
         <div class="countdown-chips">
           <div class="cd-chip">🤖 Ops Agent (08:00): <strong id="cdAgent">--j --m</strong></div>
           <div class="cd-chip">🎬 Reels (11:30): <strong id="cdReels">--j --m</strong></div>
+          <div class="cd-chip">💬 Teks (14:30): <strong id="cdText">--j --m</strong></div>
           <div class="cd-chip">🖼️ Feed+Story (19:00): <strong id="cdFeed">--j --m</strong></div>
         </div>
       </div>
@@ -441,9 +443,9 @@
           <div class="pipe-desc">Publish poster HD + Story 9:16 + auto link komentar pertama.</div>
         </div>
         <div class="pipe-node">
-          <div class="pipe-step">04 · REAL-TIME</div>
-          <div class="pipe-title">📊 Sync Dashboard</div>
-          <div class="pipe-desc">Snapshot otomatis update ke GitHub Pages setelah tayang.</div>
+          <div class="pipe-step">04 · SEN/RAB/JUM 14:30</div>
+          <div class="pipe-title">💬 Status Teks Diskusi</div>
+          <div class="pipe-desc">Pertanyaan & tips singkat untuk dorong komentar organik.</div>
         </div>
       </section>
 
@@ -541,6 +543,7 @@
               <option value="all">Semua Format</option>
               <option value="feed_story">Feed & Story</option>
               <option value="reels">Reels 9:16</option>
+              <option value="text">Status Teks</option>
             </select>
           </div>
           <div class="table-wrap">
@@ -643,6 +646,7 @@
       }
       document.getElementById("cdAgent").textContent = diffTo(8, 0);
       document.getElementById("cdReels").textContent = diffTo(11, 30);
+      document.getElementById("cdText").textContent = diffTo(14, 30);
       document.getElementById("cdFeed").textContent = diffTo(19, 0);
     }
     setInterval(updateClock, 1000);
@@ -689,6 +693,8 @@
         const fItem = feedPool[fIdx % feedPool.length];
         fIdx++;
         const hasReel = (d % 2 === 0);
+        const dow = dt.getDay(); // 1=Mon, 3=Wed, 5=Fri
+        const hasText = (dow === 1 || dow === 3 || dow === 5);
         let rItem = null;
         if (hasReel) {
           rItem = reelsPool[rIdx % reelsPool.length];
@@ -719,6 +725,12 @@
                 <span style="display:block;font-size:0.7rem;">Ritme aman /2 hari</span>
               </div>
             `}
+            ${hasText ? `
+              <div class="day-slot" style="border-color:rgba(139,92,246,0.4);">
+                <span style="color:#c4b5fd; font-weight:800;">💬 14:30 · Status Teks</span>
+                <strong>Diskusi / Tips Singkat</strong>
+              </div>
+            ` : ""}
           </div>
         `;
       }
@@ -826,9 +838,9 @@
         `Page: ${STATE.facebook.page_name} · Token: ${STATE.facebook.token_status}`;
 
       document.getElementById("kpiTotal").textContent =
-        st.total_feed_story_published + st.total_reels_published;
+        st.total_feed_story_published + st.total_reels_published + (st.total_text_published || 0);
       document.getElementById("kpiLastIntro").textContent =
-        `Feed/Story: ${st.total_feed_story_published} · Reels: ${st.total_reels_published} (Intro: ${st.last_reel_intro})`;
+        `Feed: ${st.total_feed_story_published} · Reels: ${st.total_reels_published} · Teks: ${st.total_text_published || 0}/${st.text_cycle_total || 16}`;
 
       const acBadge = document.getElementById("antiClashBadge");
       acBadge.className = STATE.agent.anti_clash.action_taken ? "pill pill-warn" : "pill pill-ok";
