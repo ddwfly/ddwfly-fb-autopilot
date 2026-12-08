@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-08T16:12:55.634180+00:00",
-  "generated_at_wib": "08 Dec 2026, 23:12 WIB",
+  "generated_at_utc": "2026-12-08T16:28:22.165098+00:00",
+  "generated_at_wib": "08 Dec 2026, 23:28 WIB",
   "repo": "ddwfly/ddwfly-fb-autopilot",
   "schedules": {
     "feed_story": "Setiap hari · 19:00 WIB (Feed 4:5 + Story 9:16)",
@@ -14,8 +14,8 @@
     "page_name": "DWFLY Tools",
     "page_id": "1399672843240169",
     "page_link": "https://www.facebook.com/1399672843240169",
-    "followers_count": 0,
-    "fan_count": 0,
+    "followers_count": 1,
+    "fan_count": 1,
     "recent_engagement": [
       {
         "id": "1399672843240169_122095653627581386",
@@ -80,10 +80,10 @@
       "first_comment": "Coba gratis tanpa aplikasi di sini: https://tools.ddwfly.com/youtube-subtitle.html"
     },
     "text_post": {
-      "slug": "fb-tip-link-komentar",
-      "type": "TIPS FB",
-      "topic": "Jangkauan Organik",
-      "snippet": "Tips Facebook Pro & Page:"
+      "slug": "tip-privasi-ktp",
+      "type": "TIPS PRAKTIS",
+      "topic": "Keamanan Dokumen",
+      "snippet": "Tips penting sebelum kirim foto KTP atau KK lewat HP:"
     }
   },
   "timeline": [
