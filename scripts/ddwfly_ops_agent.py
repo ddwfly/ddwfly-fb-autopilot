@@ -121,7 +121,9 @@ def audit_facebook_page(page_id: str, token: str) -> dict:
             pass
     except Exception as exc:
         result["token_status"] = "error"
-        result["error"] = str(exc)
+        # Security: log raw error only in private GitHub Actions logs; never expose raw API details in public docs/data.json
+        print(f"[ops-agent][security-redacted-error] {exc}")
+        result["error"] = "Koneksi Meta Graph API gagal — cek detail aman di log GitHub Actions."
 
     return result
 
