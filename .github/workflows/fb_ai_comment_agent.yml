@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: fb-ai-comment-agent
+  cancel-in-progress: false
+
 jobs:
   ai-comment-reply:
     runs-on: ubuntu-latest
@@ -54,5 +58,6 @@ jobs:
           git add comment_replies_history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(ai-comment): record contextual AI comment replies"
+            git pull --rebase origin main
             git push
           fi

@@ -27,6 +27,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: fb-daily-poster
+  cancel-in-progress: false
+
 jobs:
   publish-fb-page:
     runs-on: ubuntu-latest
@@ -63,5 +67,6 @@ jobs:
           git add history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(fb): record published feed/story showcase"
+            git pull --rebase origin main
             git push
           fi

@@ -28,6 +28,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: fb-reels-autoposter
+  cancel-in-progress: false
+
 jobs:
   publish-fb-reel:
     runs-on: ubuntu-latest
@@ -80,5 +84,6 @@ jobs:
           git add reels_history.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(reels): record published Facebook Reel"
+            git pull --rebase origin main
             git push
           fi

@@ -223,14 +223,16 @@ def main():
     print(f"[ai-comment] Memeriksa komentar di {len(posts)} postingan terbaru...")
 
     sent_count = 0
+    state_changed = False
+    abort_due_to_api_error = False
     for post in posts:
-        if sent_count >= MAX_REPLIES_PER_RUN:
+        if sent_count >= MAX_REPLIES_PER_RUN or abort_due_to_api_error:
             break
         post_msg = post.get("message") or "Postingan DDWFLY Tools"
         comments = (post.get("comments") or {}).get("data") or []
 
         for c in comments:
-            if sent_count >= MAX_REPLIES_PER_RUN:
+            if sent_count >= MAX_REPLIES_PER_RUN or abort_due_to_api_error:
                 break
             cid = str(c.get("id") or "")
             c_msg = (c.get("message") or "").strip()
@@ -250,6 +252,7 @@ def main():
             if not reply_text or reply_text.upper() == "SKIP":
                 print(f"[ai-comment] SKIP komentar {cid}: '{c_msg[:60]}'")
                 replied_set.add(cid)
+                state_changed = True
                 continue
 
             print(f"[ai-comment] Komentar ({cid}): '{c_msg[:70]}'")
@@ -265,14 +268,22 @@ def main():
                 print(f"[ai-comment] Jeda aman {delay} detik sebelum balasan berikutnya...")
                 time.sleep(delay)
 
-            res = graph_post(
-                f"{cid}/comments",
-                {"message": reply_text, "access_token": page_token},
-            )
+            # Guardrail 3: Meta API circuit breaker — stop immediately on any Graph API error/rate-limit
+            try:
+                res = graph_post(
+                    f"{cid}/comments",
+                    {"message": reply_text, "access_token": page_token},
+                )
+            except Exception as exc:
+                print(f"[safety-breaker] Meta API menolak balasan ({exc}). Hentikan run segera demi keamanan Page.")
+                abort_due_to_api_error = True
+                break
+
             reply_id = str(res.get("id") or "")
             print(f"[ai-comment] Terkirim! reply_id={reply_id}")
 
             replied_set.add(cid)
+            state_changed = True
             recs = history.get("replies") or []
             recs.append({
                 "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -285,10 +296,10 @@ def main():
             history["replies"] = recs[-100:]
             sent_count += 1
 
-    if not args.dry_run and sent_count > 0:
+    if not args.dry_run and state_changed:
         history["replied_ids"] = list(replied_set)[-500:]
         save_json(HISTORY_FILE, history)
-        print(f"[ai-comment] Selesai: {sent_count} balasan terkirim & dicatat.")
+        print(f"[ai-comment] Selesai: {sent_count} balasan terkirim & state dicatat.")
     else:
         print(f"[ai-comment] Selesai: {sent_count} komentar diproses (dry_run={args.dry_run}).")
 

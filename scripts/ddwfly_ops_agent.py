@@ -281,12 +281,12 @@ def main():
     timeline = []
     for p in feed_history.get("posts") or []:
         timeline.append({
-            "timestamp_utc": p.get("timestamp_utc", ""),
+            "timestamp_utc": p.get("at") or p.get("timestamp_utc") or "",
             "format": p.get("mode", "both").upper(),
             "channel": "feed_story",
             "slug": p.get("slug", ""),
-            "post_id": p.get("feed_post_id") or p.get("story_post_id") or "",
-            "comment_ok": bool(p.get("first_comment_id")),
+            "post_id": p.get("post_id") or p.get("feed_post_id") or p.get("story_id") or "",
+            "comment_ok": bool(p.get("comment_id") or p.get("first_comment_id")),
             "intro": "-",
         })
     for r in reels_history.get("posts") or []:

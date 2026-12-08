@@ -9,6 +9,7 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -140,6 +141,7 @@ def publish_feed(page_id: str, token: str, item: dict) -> tuple[str, str]:
 
     comment_id = ""
     if post_id and item.get("first_comment"):
+        time.sleep(5)  # Allow Meta to index post_id & keep human-like pacing
         try:
             c_res = graph_post(f"{post_id}/comments", {"message": item["first_comment"], "access_token": token})
             comment_id = c_res.get("id", "")
@@ -185,6 +187,20 @@ def main():
         sys.exit("[error] data/tools_campaigns.json kosong.")
 
     history = load_json(HISTORY_FILE, {"cycle_slugs": [], "posts": []})
+
+    # Safety Guardrail: 6-hour anti-duplicate cooldown (prevents accidental double-posting)
+    if not args.dry_run and not args.slug.strip():
+        recent = history.get("posts") or []
+        if recent:
+            last_ts = recent[0].get("at") or recent[0].get("timestamp_utc") or ""
+            try:
+                elapsed_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(last_ts)).total_seconds() / 3600.0
+                if elapsed_h < 6.0:
+                    print(f"[safety] Cooldown aktif: Feed/Story baru tayang {elapsed_h:.1f} jam lalu (< 6 jam). Skip agar aman dari spam Meta.")
+                    return
+            except Exception:
+                pass
+
     item = pick_next_campaign(campaigns, history, args.slug.strip())
 
     feed_path = FEED_DIR / f"{item['slug']}.png"
@@ -210,6 +226,8 @@ def main():
     if args.mode in ("feed", "both"):
         post_id, comment_id = publish_feed(page_id, token, item)
     if args.mode in ("story", "both"):
+        if args.mode == "both":
+            time.sleep(6)  # Smooth pacing between Feed and Story upload
         try:
             story_id = publish_story(page_id, token, item)
         except Exception as exc:

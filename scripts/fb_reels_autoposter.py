@@ -332,6 +332,20 @@ def main():
         raise SystemExit("[error] data/reels_campaigns.json kosong atau tidak ditemukan.")
 
     history = load_json(HISTORY_FILE, {"cycle_slugs": [], "last_intro": "", "posts": []})
+
+    # Safety Guardrail: 12-hour anti-duplicate cooldown for Reels
+    if not args.dry_run and not args.slug:
+        recent = history.get("posts") or []
+        if recent:
+            last_ts = recent[-1].get("timestamp_utc") or ""
+            try:
+                elapsed_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(last_ts)).total_seconds() / 3600.0
+                if elapsed_h < 12.0:
+                    print(f"[safety] Cooldown aktif: Reels baru tayang {elapsed_h:.1f} jam lalu (< 12 jam). Skip agar aman dari spam Meta.")
+                    return
+            except Exception:
+                pass
+
     item = pick_next_episode(campaigns, history, forced_slug=args.slug)
     intro_variant = pick_intro_variant(history, forced_intro=args.intro)
 

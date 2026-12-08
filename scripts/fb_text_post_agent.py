@@ -95,6 +95,20 @@ def main():
         raise SystemExit("[error] data/text_posts.json kosong.")
 
     history = load_json(HISTORY_FILE, {"cycle_slugs": [], "posts": []})
+
+    # Safety Guardrail: 12-hour anti-duplicate cooldown for Text Status
+    if not args.dry_run and not args.slug:
+        recent = history.get("posts") or []
+        if recent:
+            last_ts = recent[-1].get("timestamp_utc") or ""
+            try:
+                elapsed_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(last_ts)).total_seconds() / 3600.0
+                if elapsed_h < 12.0:
+                    print(f"[safety] Cooldown aktif: Status Teks baru tayang {elapsed_h:.1f} jam lalu (< 12 jam). Skip agar aman dari spam Meta.")
+                    return
+            except Exception:
+                pass
+
     item = pick_next_post(posts, history, forced_slug=args.slug)
 
     print(f"[text-agent] Status dipilih: {item['slug']} ({item['type']} · {item['topic']})")
