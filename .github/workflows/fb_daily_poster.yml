@@ -2,10 +2,19 @@ name: DDWFLY Tools — Facebook Page Auto-Publisher
 
 on:
   schedule:
-    # Masa warming-up Page baru: 1x sehari pukul 19:00 WIB (12:00 UTC) agar aman dari filter spam Meta
+    # Masa warming-up Page baru: 1x sehari pukul 19:00 WIB (12:00 UTC) -> Feed 4:5 + Story 9:16
     - cron: "0 12 * * *"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Format tayang (both = Feed 4:5 + Story 9:16, feed, atau story)"
+        required: false
+        default: "both"
+        type: choice
+        options:
+          - both
+          - feed
+          - story
       dry_run:
         description: "Simulasi saja (true = tidak posting ke Facebook)"
         required: false
@@ -30,12 +39,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Publish next DDWFLY Tool showcase
+      - name: Publish next DDWFLY Tool showcase (Feed 4:5 & Story 9:16)
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
         run: |
-          ARGS=""
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then MODE="both"; fi
+          ARGS="--mode $MODE"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
@@ -51,6 +62,6 @@ jobs:
           git config user.email "lihlasrj4@gmail.com"
           git add history.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(fb): record published tool showcase"
+            git commit -m "chore(fb): record published feed/story showcase"
             git push
           fi
