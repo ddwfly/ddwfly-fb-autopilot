@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T13:47:11.068461+00:00",
+  "generated_at_utc": "2026-12-08T13:47:38.440576+00:00",
   "generated_at_wib": "08 Dec 2026, 20:47 WIB",
   "repo": "ddwfly/ddwfly-fb-autopilot",
   "schedules": {
@@ -8,14 +8,23 @@
     "ops_agent": "Setiap hari · 08:00 WIB + otomatis setelah publish"
   },
   "facebook": {
-    "checked": false,
-    "token_status": "local_mode",
+    "checked": true,
+    "token_status": "healthy",
     "page_name": "DWFLY Tools",
     "page_id": "1399672843240169",
     "page_link": "https://www.facebook.com/1399672843240169",
-    "followers_count": null,
-    "fan_count": null,
-    "recent_engagement": [],
+    "followers_count": 0,
+    "fan_count": 0,
+    "recent_engagement": [
+      {
+        "id": "1399672843240169_122095653627581386",
+        "created_time": "2026-12-08T08:46:58+0000",
+        "snippet": "Malas mengetik ulang isi video kuliah, tutorial, atau ceramah di YouTube?",
+        "permalink_url": "https://www.facebook.com/122095840431581386/posts/122095653627581386",
+        "likes": 0,
+        "comments": 0
+      }
+    ],
     "error": ""
   },
   "stats": {
@@ -31,20 +40,15 @@
     "name": "DDWFLY Editorial & Ops Agent",
     "status": "active",
     "anti_clash": {
-      "status": "adjusted",
-      "action_taken": true,
-      "message": "Bentrok dicegah otomatis: Feed dijadwalkan 'pdf-tools', sehingga Agen menggeser Reels berikutnya ke 'youtube-subtitle'."
+      "status": "ok",
+      "action_taken": false,
+      "message": "Antrean aman — Feed/Story dan Reels menjadwalkan tool berbeda."
     },
     "alerts": [
       {
-        "level": "info",
-        "title": "Mode Snapshot Lokal",
-        "detail": "Token FB tidak diset di lokal — cek live otomatis berjalan di GitHub Actions setiap 08:00 WIB."
-      },
-      {
-        "level": "warning",
-        "title": "Anti-Bentrok Aktif",
-        "detail": "Bentrok dicegah otomatis: Feed dijadwalkan 'pdf-tools', sehingga Agen menggeser Reels berikutnya ke 'youtube-subtitle'."
+        "level": "success",
+        "title": "Koneksi Facebook Page Sehat",
+        "detail": "Token permanen aktif untuk Page 'DWFLY Tools'."
       }
     ],
     "recommendations": [
