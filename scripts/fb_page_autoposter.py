@@ -31,6 +31,32 @@ def save_json(path: Path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def graph_get(endpoint: str, params: dict) -> dict:
+    qs = urllib.parse.urlencode(params)
+    url = f"{GRAPH_BASE}/{endpoint.lstrip('/')}?{qs}"
+    req = urllib.request.Request(url, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Graph API GET HTTP {exc.code}: {body}") from exc
+
+
+def resolve_page_token(page_id: str, token: str) -> str:
+    """If the secret holds a User Token, automatically resolve the Page Access Token via /me/accounts."""
+    try:
+        data = graph_get("me/accounts", {"fields": "id,name,access_token", "access_token": token})
+        for pg in data.get("data") or []:
+            if str(pg.get("id")) == str(page_id) and pg.get("access_token"):
+                print(f"[autoposter] Auto-resolved Page Access Token untuk '{pg.get('name')}' ({page_id}).")
+                return pg["access_token"]
+    except Exception:
+        # Already a Page Access Token (calling /me/accounts on a Page token fails) -> use directly
+        pass
+    return token
+
+
 def graph_post(endpoint: str, payload: dict) -> dict:
     url = f"{GRAPH_BASE}/{endpoint.lstrip('/')}"
     encoded = urllib.parse.urlencode(payload).encode("utf-8")
@@ -89,6 +115,8 @@ def main():
             "[error] Secret FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum diisi di GitHub Secrets.\n"
             "Jalankan dengan --dry-run untuk tes lokal tanpa token."
         )
+
+    token = resolve_page_token(page_id, token)
 
     # 1. Publish photo post with caption (no link in caption -> better organic reach)
     post_res = graph_post(
