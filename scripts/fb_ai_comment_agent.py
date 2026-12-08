@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY_FILE = ROOT / "comment_replies_history.json"
 GRAPH_BASE = "https://graph.facebook.com/v21.0"
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"]
+GEMINI_FALLBACK_MODELS = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-flash-latest"]
 MAX_REPLIES_PER_RUN = 3
 
 TOOLS_DIRECTORY = (
@@ -90,6 +90,30 @@ def resolve_page_token(page_id: str, token: str) -> str:
     return token
 
 
+def discover_gemini_models(api_key: str) -> list[str]:
+    """Auto-discover available Gemini Flash models supporting generateContent so model deprecations never break the agent."""
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={urllib.parse.quote(api_key)}"
+        req = urllib.request.Request(url, method="GET")
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        flash_models = []
+        for m in data.get("models") or []:
+            methods = m.get("supportedGenerationMethods") or []
+            name = (m.get("name") or "").replace("models/", "")
+            if "generateContent" in methods and "flash" in name and "image" not in name and "tts" not in name and "audio" not in name:
+                flash_models.append(name)
+        if flash_models:
+            # Prefer newest non-lite flash models first
+            flash_models.sort(key=lambda x: ("lite" in x, "preview" in x, x), reverse=False)
+            # Put higher version numbers first while keeping stable before preview
+            flash_models.sort(key=lambda x: ("lite" in x, "exp" in x))
+            return flash_models[:5]
+    except Exception:
+        pass
+    return GEMINI_FALLBACK_MODELS
+
+
 def generate_ai_reply(api_key: str, post_text: str, commenter_name: str, comment_text: str) -> str:
     """Call Gemini REST API (free tier) to craft a concise, human, contextual Indonesian reply."""
     prompt = (
@@ -114,12 +138,14 @@ def generate_ai_reply(api_key: str, post_text: str, commenter_name: str, comment
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.65,
-            "maxOutputTokens": 180,
+            "maxOutputTokens": 220,
         },
     }).encode("utf-8")
 
+    models_to_try = discover_gemini_models(api_key)
+    print(f"[ai-comment] Gemini models detected: {models_to_try}")
     last_err = None
-    for model in GEMINI_MODELS:
+    for model in models_to_try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={urllib.parse.quote(api_key)}"
         req = urllib.request.Request(
             url,
