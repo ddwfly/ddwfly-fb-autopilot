@@ -3,7 +3,7 @@ name: DDWFLY Tools — Editorial & Ops Agent
 on:
   schedule:
     # Jalan otomatis setiap pagi pukul 08:00 WIB (01:00 UTC) untuk cek token, followers, & anti-bentrok
-    - cron: "0 1 * * *"
+    - cron: "11 1 * * *"
   workflow_run:
     workflows:
       - "DDWFLY Tools — Facebook Page Auto-Publisher"

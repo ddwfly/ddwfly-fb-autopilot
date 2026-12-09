@@ -3,7 +3,7 @@ name: DDWFLY Tools — AI Comment Reply Agent (Gemini)
 on:
   schedule:
     # Jadwal aman Page muda: cek setiap 3 jam (maksimal 3 balasan/run + jeda acak)
-    - cron: "15 */3 * * *"
+    - cron: "19 */3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

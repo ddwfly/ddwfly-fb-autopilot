@@ -3,7 +3,7 @@ name: DDWFLY Tools — Facebook Reels Autopilot (Remotion)
 on:
   schedule:
     # Jadwal aman warming-up: setiap 2 hari pukul 11:30 WIB (04:30 UTC) — terpisah dari Feed/Story (19:00 WIB)
-    - cron: "30 4 */2 * *"
+    - cron: "37 4 */2 * *"
   workflow_dispatch:
     inputs:
       dry_run:

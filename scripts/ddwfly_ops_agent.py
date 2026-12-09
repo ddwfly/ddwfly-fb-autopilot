@@ -213,7 +213,7 @@ def build_agent_insights(
         alerts.append({
             "level": "info",
             "title": "Mode Snapshot Lokal",
-            "detail": "Token FB tidak diset di lokal — cek live otomatis berjalan di GitHub Actions setiap 08:00 WIB.",
+            "detail": "Token FB tidak diset di lokal — cek live otomatis berjalan di GitHub Actions setiap 08:11 WIB.",
         })
 
     if guard["action_taken"]:
@@ -240,7 +240,7 @@ def build_agent_insights(
         )
     else:
         recommendations.append(
-            f"Pertahankan ritme aman warming-up: 1x Feed+Story (19:00 WIB) & 1x Reels tiap 2 hari (11:30 WIB)."
+            f"Pertahankan ritme aman warming-up: 1x Feed+Story (19:13 WIB) & 1x Reels tiap 2 hari (11:37 WIB)."
         )
 
     recommendations.append(
@@ -337,10 +337,10 @@ def main():
         "generated_at_wib": now_wib.strftime("%d %b %Y, %H:%M WIB"),
         "repo": "ddwfly/ddwfly-fb-autopilot",
         "schedules": {
-            "feed_story": "Setiap hari · 19:00 WIB (Feed 4:5 + Story 9:16)",
-            "reels": "Setiap 2 hari · 11:30 WIB (Remotion Reels 9:16 + VO)",
-            "text_post": "Senin, Rabu, Jumat · 14:30 WIB (Status Teks Diskusi)",
-            "ops_agent": "Setiap hari · 08:00 WIB + otomatis setelah publish",
+            "feed_story": "Setiap hari · 19:13 WIB (Feed 4:5 + Story 9:16)",
+            "reels": "Setiap 2 hari · 11:37 WIB (Remotion Reels 9:16 + VO)",
+            "text_post": "Senin, Rabu, Jumat · 14:23 WIB (Status Teks Diskusi)",
+            "ops_agent": "Setiap hari · 08:11 WIB + otomatis setelah publish",
         },
         "facebook": fb_audit,
         "stats": {

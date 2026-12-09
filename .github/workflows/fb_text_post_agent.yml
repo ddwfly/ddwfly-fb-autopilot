@@ -3,7 +3,7 @@ name: DDWFLY Tools — Community & Text Post Agent
 on:
   schedule:
     # Jadwal santai 3x seminggu: Senin, Rabu, Jumat pukul 14:30 WIB (07:30 UTC)
-    - cron: "30 7 * * 1,3,5"
+    - cron: "23 7 * * 1,3,5"
   workflow_dispatch:
     inputs:
       dry_run:
