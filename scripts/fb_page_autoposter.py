@@ -139,15 +139,9 @@ def publish_feed(page_id: str, token: str, item: dict) -> tuple[str, str]:
     post_id = res.get("post_id") or res.get("id") or ""
     print(f"[autoposter] Feed berhasil tayang! post_id={post_id}")
 
+    # Auto first comment dinonaktifkan untuk keamanan anti-spam Meta (CTA diarahkan ke profil Page)
     comment_id = ""
-    if post_id and item.get("first_comment"):
-        time.sleep(5)  # Allow Meta to index post_id & keep human-like pacing
-        try:
-            c_res = graph_post(f"{post_id}/comments", {"message": item["first_comment"], "access_token": token})
-            comment_id = c_res.get("id", "")
-            print(f"[autoposter] Komentar pertama (link) terkirim! comment_id={comment_id}")
-        except Exception as exc:
-            print(f"[warn] Feed sukses tapi komentar pertama gagal: {exc}")
+    print("[autoposter] Auto komentar pertama dinonaktifkan — CTA diarahkan ke profil Page.")
     return post_id, comment_id
 
 

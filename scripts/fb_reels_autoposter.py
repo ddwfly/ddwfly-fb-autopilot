@@ -303,19 +303,9 @@ def publish_facebook_reel(page_id: str, token: str, mp4_path: Path, item: dict) 
     )
     print(f"[reels] Facebook Reel published! response={fin_res}")
 
-    # Auto first comment with direct tool link (wait briefly for Reel object propagation)
+    # Auto first comment dinonaktifkan untuk keamanan anti-spam Meta (CTA diarahkan ke profil Page)
     comment_id = ""
-    if video_id and item.get("first_comment"):
-        time.sleep(5)
-        try:
-            c_res = graph_post(
-                f"{video_id}/comments",
-                {"message": item["first_comment"], "access_token": token},
-            )
-            comment_id = str(c_res.get("id") or "")
-            print(f"[reels] Komentar pertama (link) terkirim! comment_id={comment_id}")
-        except Exception as exc:
-            print(f"[warn] Reel tayang tapi komentar pertama gagal: {exc}")
+    print("[reels] Auto komentar pertama dinonaktifkan — CTA diarahkan ke profil Page.")
 
     return video_id, comment_id
 

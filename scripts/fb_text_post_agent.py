@@ -131,18 +131,9 @@ def main():
     post_id = str(res.get("id") or "")
     print(f"[text-agent] Status teks berhasil tayang! post_id={post_id}")
 
+    # Auto first comment dinonaktifkan untuk keamanan anti-spam Meta (CTA diarahkan ke profil Page)
     comment_id = ""
-    if post_id and item.get("first_comment"):
-        time.sleep(3)
-        try:
-            c_res = graph_post(
-                f"{post_id}/comments",
-                {"message": item["first_comment"], "access_token": page_token},
-            )
-            comment_id = str(c_res.get("id") or "")
-            print(f"[text-agent] Komentar pertama terkirim! comment_id={comment_id}")
-        except Exception as exc:
-            print(f"[warn] Status tayang tapi komentar pertama gagal: {exc}")
+    print("[text-agent] Auto komentar pertama dinonaktifkan — CTA diarahkan ke profil Page.")
 
     cycle = history.get("cycle_slugs") or []
     if item["slug"] not in cycle:
