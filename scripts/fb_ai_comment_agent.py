@@ -202,23 +202,32 @@ def main():
         if args.dry_run:
             return
 
-    page_id = os.environ.get("FB_PAGE_ID", "").strip()
-    token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
+    page_id = str(os.environ.get("FB_PAGE_ID", "")).strip().strip("\"'")
+    token = str(os.environ.get("FB_PAGE_ACCESS_TOKEN", "")).strip().strip("\"'")
     if not page_id or not token:
-        raise SystemExit("[error] FB_PAGE_ID dan FB_PAGE_ACCESS_TOKEN wajib diset.")
+        print("[warn] FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum diset. Skip aman.")
+        return
+
+    prefix = token[:10] if len(token) >= 10 else token
+    suffix = token[-4:] if len(token) >= 4 else ""
+    print(f"[*] Validasi Token (Paduka Style): Panjang={len(token)}, Format='{prefix}...{suffix}', Spasi={token.count(' ')}")
 
     page_token = resolve_page_token(page_id, token)
     history = load_json(HISTORY_FILE, {"replied_ids": [], "replies": []})
     replied_set = set(history.get("replied_ids") or [])
 
-    posts_res = graph_get(
-        f"{page_id}/posts",
-        {
-            "fields": "id,message,created_time,comments.limit(20){id,message,from,created_time,comment_count}",
-            "limit": "10",
-            "access_token": page_token,
-        },
-    )
+    try:
+        posts_res = graph_get(
+            f"{page_id}/published_posts",
+            {
+                "fields": "id,message,created_time,comments.limit(20){id,message,from,created_time,comment_count}",
+                "limit": "10",
+                "access_token": page_token,
+            },
+        )
+    except Exception as exc:
+        print(f"[warn] Gagal membaca published_posts Facebook (cek FB_PAGE_ACCESS_TOKEN / izin Page): {exc}")
+        return
     posts = posts_res.get("data") or []
     print(f"[ai-comment] Memeriksa komentar di {len(posts)} postingan terbaru...")
 

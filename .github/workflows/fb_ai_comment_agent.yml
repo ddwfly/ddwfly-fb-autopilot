@@ -2,7 +2,7 @@ name: DDWFLY Tools — AI Comment Reply Agent (Gemini)
 
 on:
   schedule:
-    # Jadwal aman Page muda: cek setiap 3 jam (maksimal 3 balasan/run + jeda acak)
+    # Cek komentar setiap 3 jam (non-blocking ala Paduka Sambas)
     - cron: "19 */3 * * *"
   workflow_dispatch:
     inputs:
@@ -11,7 +11,7 @@ on:
         required: false
         default: "false"
       test_comment:
-        description: "Opsional: uji respon Gemini AI dengan contoh komentar (misal: Kak bisa kompres PDF CPNS di iPhone?)"
+        description: "Opsional: uji respon Gemini AI dengan contoh komentar"
         required: false
         default: ""
 
@@ -28,6 +28,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -47,17 +49,25 @@ jobs:
           if [ -n "${{ github.event.inputs.test_comment }}" ]; then
             python scripts/fb_ai_comment_agent.py $ARGS --test-comment "${{ github.event.inputs.test_comment }}"
           else
-            python scripts/fb_ai_comment_agent.py $ARGS
+            python scripts/fb_ai_comment_agent.py $ARGS || true
           fi
 
-      - name: Commit updated comment_replies_history.json
-        if: github.event.inputs.dry_run != 'true'
+      - name: Commit updated comment_replies_history.json (3x resilient push)
+        if: always() && github.event.inputs.dry_run != 'true'
         run: |
-          git config user.name "ddwfly"
-          git config user.email "lihlasrj4@gmail.com"
-          git add comment_replies_history.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(ai-comment): record contextual AI comment replies"
-            git pull --rebase origin main
-            git push
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add comment_replies_history.json || true
+          if git diff --cached --quiet; then
+            echo "[*] Tidak ada pembaruan balasan komentar."
+          else
+            git commit -m "chore(ai-comment): record contextual AI comment replies [skip ci]"
+            for i in 1 2 3; do
+              git fetch origin main
+              git rebase -X ours origin/main || (git rebase --abort; git merge origin/main -X ours -m "merge remote")
+              if git push origin main; then
+                break
+              fi
+              sleep 2
+            done
           fi

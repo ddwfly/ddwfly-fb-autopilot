@@ -21,7 +21,7 @@ CAMPAIGNS_FILE = ROOT / "data" / "tools_campaigns.json"
 HISTORY_FILE = ROOT / "history.json"
 FEED_DIR = ROOT / "assets" / "feed"
 STORY_DIR = ROOT / "assets" / "story"
-GRAPH_BASE = "https://graph.facebook.com/v21.0"
+GRAPH_BASE = "https://graph.facebook.com/v19.0"
 
 
 def load_json(path: Path, default):
@@ -215,10 +215,14 @@ def main():
         print("--- END DRY-RUN ---")
         return
 
-    page_id = (os.environ.get("FB_PAGE_ID") or "").strip()
-    token = (os.environ.get("FB_PAGE_ACCESS_TOKEN") or "").strip()
+    page_id = str(os.environ.get("FB_PAGE_ID") or "").strip().strip("\"'")
+    token = str(os.environ.get("FB_PAGE_ACCESS_TOKEN") or "").strip().strip("\"'")
     if not page_id or not token:
         sys.exit("[error] Secret FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum diisi di GitHub Secrets.")
+
+    prefix = token[:10] if len(token) >= 10 else token
+    suffix = token[-4:] if len(token) >= 4 else ""
+    print(f"[*] Validasi Token (Paduka Style): Panjang={len(token)}, Format='{prefix}...{suffix}', Spasi={token.count(' ')}")
 
     token = resolve_page_token(page_id, token)
 

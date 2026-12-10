@@ -2,8 +2,11 @@ name: DDWFLY Tools — Facebook Page Auto-Publisher
 
 on:
   schedule:
-    # Masa warming-up Page baru: 1x sehari pukul 19:00 WIB (12:00 UTC) -> Feed 4:5 + Story 9:16
+    # Pola Triple-Sweeper ala Paduka Sambas (19:13, 19:23, 19:33 WIB = 12:13, 12:23, 12:33 UTC)
+    # Cooldown 6 jam di script menjamin hanya 1x tayang/hari walau sweeper cadangan aktif.
     - cron: "13 12 * * *"
+    - cron: "23 12 * * *"
+    - cron: "33 12 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -37,6 +40,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -47,6 +52,7 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ -z "$MODE" ]; then MODE="both"; fi
@@ -58,15 +64,26 @@ jobs:
             ARGS="$ARGS --slug ${{ github.event.inputs.slug }}"
           fi
           python scripts/fb_page_autoposter.py $ARGS
+          echo "[*] Menjalankan AI Comment Reply Agent (non-blocking ala Paduka Sambas)..."
+          python scripts/fb_ai_comment_agent.py || true
 
-      - name: Commit updated history.json
-        if: github.event.inputs.dry_run != 'true'
+      - name: Commit updated history (3x resilient push ala Paduka Sambas)
+        if: always() && github.event.inputs.dry_run != 'true'
         run: |
-          git config user.name "ddwfly"
-          git config user.email "lihlasrj4@gmail.com"
-          git add history.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(fb): record published feed/story showcase"
-            git pull --rebase origin main
-            git push
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add history.json comment_replies_history.json || true
+          if git diff --cached --quiet; then
+            echo "[*] Tidak ada perubahan riwayat untuk di-commit."
+          else
+            git commit -m "chore(fb): record published feed/story showcase [skip ci]"
+            for i in 1 2 3; do
+              git fetch origin main
+              git rebase -X ours origin/main || (git rebase --abort; git merge origin/main -X ours -m "merge remote")
+              if git push origin main; then
+                echo "[+] Berhasil push riwayat ke GitHub."
+                break
+              fi
+              sleep 2
+            done
           fi
