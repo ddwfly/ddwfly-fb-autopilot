@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-11T16:21:26.606283+00:00",
-  "generated_at_wib": "11 Dec 2026, 23:21 WIB",
+  "generated_at_utc": "2026-12-11T21:23:33.908512+00:00",
+  "generated_at_wib": "12 Dec 2026, 04:23 WIB",
   "repo": "ddwfly/ddwfly-fb-autopilot",
   "schedules": {
     "feed_story": "Setiap hari · 19:13 WIB (Feed 4:5 + Story 9:16)",
@@ -14,8 +14,8 @@
     "page_name": "DWFLY Tools",
     "page_id": "1399672843240169",
     "page_link": "https://www.facebook.com/1399672843240169",
-    "followers_count": 1,
-    "fan_count": 1,
+    "followers_count": 2,
+    "fan_count": 2,
     "recent_engagement": [
       {
         "id": "1399672843240169_122097849123581386",
@@ -63,16 +63,16 @@
   "stats": {
     "feed_cycle_done": 3,
     "feed_cycle_total": 17,
-    "reels_cycle_done": 1,
+    "reels_cycle_done": 2,
     "reels_cycle_total": 21,
     "text_cycle_done": 1,
     "text_cycle_total": 16,
     "total_feed_story_published": 4,
-    "total_reels_published": 1,
+    "total_reels_published": 2,
     "total_text_published": 1,
     "total_ai_replies": 0,
     "last_ai_reply": null,
-    "last_reel_intro": "DDWFLY.COM"
+    "last_reel_intro": "DDWFLY"
   },
   "agent": {
     "name": "DDWFLY Editorial & Ops Agent",
@@ -104,12 +104,12 @@
       "first_comment": "Hitung simulasi KPR Anda gratis di sini: https://tools.ddwfly.com/kalkulator-kpr.html"
     },
     "reels": {
-      "slug": "pdf-tools",
-      "title": "PDF Tools All-in-One",
-      "category": "PDF STUDIO",
-      "hook": "Jangan Bayar Fotocopy! Edit & TTD PDF Langsung di HP",
-      "url": "tools.ddwfly.com/pdf-tools.html",
-      "first_comment": "Pakai PDF Tools gratis tanpa login di sini: https://tools.ddwfly.com/pdf-tools.html"
+      "slug": "kalkulator-plat-lantai",
+      "title": "StructCalc Pro SNI",
+      "category": "ENGINEERING SNI",
+      "hook": "Anak Teknik Sipil wajib coba! Hitung Plat & Balok 1 Klik",
+      "url": "tools.ddwfly.com/kalkulator-plat-lantai.html",
+      "first_comment": "Buka StructCalc Pro gratis di browser: https://tools.ddwfly.com/kalkulator-plat-lantai.html"
     },
     "text_post": {
       "slug": "fb-catatan-link",
@@ -119,6 +119,15 @@
     }
   },
   "timeline": [
+    {
+      "timestamp_utc": "2026-12-11T21:23:19.440351+00:00",
+      "format": "REELS 9:16",
+      "channel": "reels",
+      "slug": "pdf-tools",
+      "post_id": "1660058975390304",
+      "comment_ok": false,
+      "intro": "DDWFLY"
+    },
     {
       "timestamp_utc": "2026-12-11T05:53:27.524790+00:00",
       "format": "BOTH",
@@ -183,7 +192,7 @@
       "hook": "Jangan Bayar Fotocopy! Edit & TTD PDF Langsung di HP",
       "round": 1,
       "feed_posted": true,
-      "reels_posted": false,
+      "reels_posted": true,
       "has_feed_image": true
     },
     {
