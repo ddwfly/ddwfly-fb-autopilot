@@ -1,12 +1,13 @@
 name: DDWFLY Tools — Facebook Page Auto-Publisher
 
 on:
-  schedule:
-    # Pola Triple-Sweeper ala Paduka Sambas (19:13, 19:23, 19:33 WIB = 12:13, 12:23, 12:33 UTC)
-    # Cooldown 6 jam di script menjamin hanya 1x tayang/hari walau sweeper cadangan aktif.
-    - cron: "13 12 * * *"
-    - cron: "23 12 * * *"
-    - cron: "33 12 * * *"
+  # PAUSED sementara (2026-12-12): Akun FB sedang terkena pembatasan.
+  # schedule:
+  #   # Pola Triple-Sweeper ala Paduka Sambas (19:13, 19:23, 19:33 WIB = 12:13, 12:23, 12:33 UTC)
+  #   # Cooldown 6 jam di script menjamin hanya 1x tayang/hari walau sweeper cadangan aktif.
+  #   - cron: "13 12 * * *"
+  #   - cron: "23 12 * * *"
+  #   - cron: "33 12 * * *"
   workflow_dispatch:
     inputs:
       mode:

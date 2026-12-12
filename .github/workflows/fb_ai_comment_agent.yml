@@ -1,9 +1,10 @@
 name: DDWFLY Tools — AI Comment Reply Agent (Gemini)
 
 on:
-  schedule:
-    # Cek komentar setiap 3 jam (non-blocking ala Paduka Sambas)
-    - cron: "19 */3 * * *"
+  # PAUSED sementara (2026-12-12): Akun FB sedang terkena pembatasan.
+  # schedule:
+  #   # Cek komentar setiap 3 jam (non-blocking ala Paduka Sambas)
+  #   - cron: "19 */3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
